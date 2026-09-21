@@ -1,0 +1,8 @@
+
+### GitHub Wiki Sync Plugin for Obsidian
+Install Community-built GitHub Wiki Sync Plugin for Obsidian to automatically push and pull changes
+
+1. Create at least one page on your GitHub Wiki via the web browser first (GitHub requires this to initialize the Git repo).
+2. In Obsidian, go to Settings > Community plugins > Turn off Restricted mode
+3. Search for and install [GitHub Wiki](https://community.obsidian.md/plugins/github-wiki-sync)
+4. Open the plugin settings, authenticate with your GitHub account, and input your repository details

@@ -1,5 +1,5 @@
 0. Install root project's folder
-1. [[OmniScript Project Documentation#]]
+1. [[]]
 
 
 

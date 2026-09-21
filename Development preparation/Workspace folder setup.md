@@ -1,7 +1,6 @@
 0. Install root project's folder
 1. 
-## Documentation Sync
-Install Obsidian app
+## Project Documentation sync
 
 ### GitHub Wiki Sync Plugin for Obsidian
 Install Community-built GitHub Wiki Sync Plugin for Obsidian to automatically push and pull changes

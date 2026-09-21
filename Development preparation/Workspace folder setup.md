@@ -1,39 +1,6 @@
 0. Install root project's folder
 1. [[Workspace folder setup#Setup Documentation in Workspace|Setup Documentation]]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+2. 
 
 ## Setup Documentation in Workspace
 

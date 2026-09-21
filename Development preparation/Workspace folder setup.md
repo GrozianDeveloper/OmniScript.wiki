@@ -5,7 +5,7 @@
 ## Setup Documentation in Workspace
 0. Install Obsidian app
 1. [[Workspace folder setup#GitHub Wiki Sync Plugin for Obsidian|Setup GitHub Wiki ↔ Obsidian]]
-2. Add Obsidian Vault to Cursor project (drag & drop, then select )
+2. Add Obsidian Vault to Cursor project (drag & drop Vault to Cursor, then select )
 
 ### GitHub Wiki Sync Plugin for Obsidian
 Install Community-built GitHub Wiki Sync Plugin for Obsidian to automatically push and pull changes

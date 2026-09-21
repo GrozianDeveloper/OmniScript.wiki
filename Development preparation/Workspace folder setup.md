@@ -1,5 +1,5 @@
 0. Install root project's folder
-1. 
+1. Setup Documentation in Workspace
 ## Setup Documentation in Workspace
 
 ### GitHub Wiki Sync Plugin for Obsidian

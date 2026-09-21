@@ -4,7 +4,7 @@
 
 ## Setup Documentation in Workspace
 0. Install Obsidian app
-1. [[Workspace folder setup#]]
+1. [[Workspace folder setup#GitHub Wiki Sync Plugin for Obsidian|]]
 
 ### GitHub Wiki Sync Plugin for Obsidian
 Install Community-built GitHub Wiki Sync Plugin for Obsidian to automatically push and pull changes

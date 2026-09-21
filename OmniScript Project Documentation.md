@@ -2,4 +2,4 @@
 
 ## Reader Client app
 
-- [Documentation]()
+- [Documentation](Reader/Readme.md)

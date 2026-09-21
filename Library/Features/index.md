@@ -14,8 +14,4 @@ Label consist of domain & its navigation, eg "book/text/format" = text formattin
 
 | label | meaning |
 | - | - |
-| Reader/ | Client app |
-| Reader/sync | Clients sync |
-| Reader/themes | App Themes |
-| Reader/multi-windows | Multi-Widnows |
 | Library/ | Library tehnology |

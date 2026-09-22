@@ -15,4 +15,4 @@ Label consist of domain & its navigation, eg "book/text/format" = text formattin
 | label | meaning |
 | - | - |
 | Library/ | Library tehnology it self |
-| Library/Color/Speaker |  |
+| Library/Color/Bible-Speaker | Each Bible speaker has his  |

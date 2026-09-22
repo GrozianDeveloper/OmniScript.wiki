@@ -12,7 +12,7 @@ Label consist of domain & its navigation, eg "book/text/format" = text formattin
 
 ### List
 
-| label | meaning |
+| label | Feature meaning |
 | - | - |
 | Library/ | Library tehnology it self |
 | Library/Color/Bible-Speaker | Color assosiated with each Bible speaker |

@@ -3,7 +3,7 @@
 ## Features List
 
 | Feature | Description | [labels](#label-list) |
-| [Personalization](Personalization.md) | App fonts, colors (including Bible-speaker colors) | Reader/ |
+| [Personalization](Personalization.md) | How user can personalize app | Reader/ |
 | Multi-Window | Multiple app windows. Sync windows | Reader/Additions |
 | Focus | Reading mode | Reader/Additions |
 

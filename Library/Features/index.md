@@ -4,7 +4,7 @@
 
 | feature | short description | [labels](#labels-list) |
 | - | - | - |
-| [Bible](Bible.md) |  | Library |
+| [Bible](Bible.md) | Text UI features, translations | Library |
 | [Character](Character.md) | Library/Additions |
 
 ## Labels List

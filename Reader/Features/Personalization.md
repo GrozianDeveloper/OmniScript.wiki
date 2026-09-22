@@ -6,4 +6,4 @@ User can change:
 - Font
 
 - Custom: User can create new & override existing theme settings (creates copy of theme with customizations)
-- Presents: Default Themes
+- Presents: Default pre-installed Themes

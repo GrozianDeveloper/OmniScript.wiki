@@ -1,0 +1,79 @@
+```swift
+import Foundation
+
+import Cocoa
+
+  
+
+import STTextView
+
+  
+
+public struct TemplatePlugin: STPlugin {
+
+  
+
+public init() { }
+
+  
+
+public func setUp(context: any Context) {
+
+context.events.onWillChangeText(willChangeText)
+
+context.events.onDidChangeText(didChangeText)
+
+context.events.shouldChangeText(shouldChangeText)
+
+context.events.onContextMenu(contextMenu)
+
+}
+
+  
+
+private func willChangeText(in affectedRange: NSTextRange) {
+
+// print("will change - handler!")
+
+}
+
+  
+
+private func didChangeText(in affectedRange: NSTextRange, replacementString: String?) {
+
+// print("did change - handler!")
+
+}
+
+  
+
+private func shouldChangeText(in textRange: NSTextRange, replacementString: String?) -> Bool {
+
+// if replacementString == "a" {
+
+// return false
+
+// }
+
+return true
+
+}
+
+  
+
+private func contextMenu(_ location: NSTextLocation, _ contentManager: NSTextContentManager) -> NSMenu {
+
+let menu = NSMenu(title: "Template Plugin")
+
+menu.autoenablesItems = false
+
+menu.addItem(withTitle: "Teamplate Action", action: nil, keyEquivalent: "")
+
+menu.addItem(withTitle: "Smart Action", action: nil, keyEquivalent: "")
+
+return menu
+
+}
+
+}
+```

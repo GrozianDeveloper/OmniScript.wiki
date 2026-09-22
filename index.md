@@ -6,4 +6,4 @@
 - **Always** keep documentation up to date
 - **Always** sync GitHub labels
 
-Context: this is GitHub Wiki/
+Context: this is GitHub Wiki for OmniScript Project

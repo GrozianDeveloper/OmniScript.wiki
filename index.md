@@ -1,1 +1,1 @@
-Kits
+Kits - reusable tehnology

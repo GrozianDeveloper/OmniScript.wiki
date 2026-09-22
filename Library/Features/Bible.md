@@ -2,4 +2,5 @@
 
 ## Format
 
-- Color
+- Color assosiated with character
+Read more: 

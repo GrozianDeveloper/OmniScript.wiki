@@ -4,7 +4,7 @@
 
 | feature | short description | [labels](#labels-list) |
 | - | - | - |
-
+| [Bible Speaker](/)
 
 ## Labels
 

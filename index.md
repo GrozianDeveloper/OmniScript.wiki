@@ -1,7 +1,7 @@
 GitHub Wiki for OmniScript Project
 
-# 
 - [Kits](Kits/index.md): Reusable technologies
+- 
 
 # Rules:
 - **Always** keep documentation up to date

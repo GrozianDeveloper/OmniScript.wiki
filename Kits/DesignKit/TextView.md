@@ -10,13 +10,13 @@ map, image, image, video
 ```
 
 ## Plugins
+To create New plugin Read: [[TextView Template Plugin]]
 Behavior changes via plugins, for easy code reuse
 
 - one plugin can inherit multiple types
 - in ViewModel store each type separately to increase processing speed, so each Plugin type will be efficient, quick & small resource footprint print
   - 1 add method - add this plugin to all related variables (eg adding plugin supports Tap & Hover → adds to tapPlugins & hoverPlugins)
   - 1 remove method - remove this plugin from all variables
-To create New plugin Read: [[TextView Template Plugin]]
 
 ### Plugin Types:
 - [ ] SelectionMenuPlugin: Adds buttons to SelectionMenu (when user selecting text - `TextView` asks this plugins for building SelectionMenu - if no SelectionMenuPlugins = no menu)

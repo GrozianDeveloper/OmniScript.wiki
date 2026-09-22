@@ -14,5 +14,5 @@
 | label | meaning |
 | - | - |
 | Library/ | Library tehnology - OmniScript content |
-| Library/Color/Bible | Color assosiated with each Bible speaker |
+| Library/Bible | Related to the Bible |
 | Library/Color/Bible-Speaker | Color assosiated with each Bible speaker |

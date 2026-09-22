@@ -3,4 +3,5 @@
 **Always** try to reuse this technologies 
 
 # Rules:
-- **Always** Keep documentation up to date
+- **Always** keep documentation up to date
+- **Always** sync GitHub labels

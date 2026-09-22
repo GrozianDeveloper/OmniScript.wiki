@@ -2,8 +2,8 @@
 
 ## Features List
 
-| feature | short description | [labels](#list) |
-
+| Feature | Short description | [labels](#list) |
+| Themes | 
 ## Labels
 
 ### List

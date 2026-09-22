@@ -14,3 +14,4 @@
 | label | meaning |
 | - | - |
 | Library/ | Library tehnology - OmniScript content |
+| Library/Additions | Library tehnology - OmniScript content |

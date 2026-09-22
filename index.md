@@ -1,1 +1,1 @@
-[[Wiki/Kits/index|index]]  - reusable technologies
+[[Wiki/Kits/index|Kits]]  - reusable technologies

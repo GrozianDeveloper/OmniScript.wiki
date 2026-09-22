@@ -8,10 +8,6 @@
 
 ## Labels
 
-Synced labels with GitHub
-
-Label consist of domain & its navigation, eg "book/text/format" = text formatting of the book
-
 ### Labels List
 
 | label | meaning |

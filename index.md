@@ -6,6 +6,8 @@ GitHub Wiki for OmniScript Project
 - [Library](Library/Readme.md): OmniScript content
     - [Features](Library/Features/index.md)
 
+Label consist of domain & its navigation, eg "book/text/format" = text formatting of the book
+
 # Rules:
 - **Always** keep documentation up to date
 - **Always** sync GitHub labels: when creating new labels in documentation - add them to GitHub too

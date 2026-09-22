@@ -1,2 +1,2 @@
 [[Wiki/Kits/index|Kits]]  - Reusable technologies
-Read when preparing, implementing features: 
+Use this technologiesRead when preparing, implementing features: 

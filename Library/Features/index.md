@@ -14,4 +14,4 @@
 | label | meaning |
 | - | - |
 | Library/ | Library tehnology - OmniScript content |
-| Library/Bible | Everything related to Bible text: UI features, Bible translations... |
+| Library/Bible | Everything related to Bible text (eg: UI features, Bible translations...) |

@@ -1,1 +1,2 @@
-[[Wiki/Kits/index|Kits]]  - reusable technologies
+[[Wiki/Kits/index|Kits]]  - Reusable technologies
+Read when preparing, creating

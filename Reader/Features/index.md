@@ -3,7 +3,7 @@
 ## Features List
 
 | Feature | Description | [labels](#label-list) |
-| Themes | App fonts, colors (including Bible-speaker colors) | Reader/ |
+| [Personalization]() | App fonts, colors (including Bible-speaker colors) | Reader/ |
 | Multi-Window | Multiple app windows. Sync windows | Reader/Additions |
 | Focus | Reading mode | Reader/Additions |
 

@@ -4,7 +4,7 @@ GitHub Wiki for OmniScript Project
 - [Reader](Reader/Readme.md): Client app
     - [Features](Reader/Features/index.md)
 - [Library](Library/Readme.md): OmniScript content
-    - 
+    - [Features](Library/Features/index.md)
 
 # Rules:
 - **Always** keep documentation up to date

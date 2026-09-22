@@ -1,2 +1,3 @@
+- **Always** Keep documentation up to date
 [[Wiki/Kits/index|Kits]]  - Reusable technologies
-Use this technologiesRead when preparing, implementing features: 
+**Always** try to reuse this technologies 

@@ -1,4 +1,4 @@
-# Features index
+# Reader features index
 
 ## Features List
 

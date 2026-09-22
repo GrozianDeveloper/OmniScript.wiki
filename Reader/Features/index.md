@@ -18,4 +18,4 @@ Label consist of domain & its navigation, eg "book/text/format" = text formattin
 | Reader/Additions | Secondary features |
 | Reader/themes | App Themes |
 | Reader/focus | Reading mode |
-| Reader/multi-windows | Multi-Widnows |
+| Reader/multi-windows | Multiple app windows |

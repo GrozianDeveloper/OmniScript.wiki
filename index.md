@@ -6,7 +6,7 @@ GitHub Wiki for OmniScript Project
 - [Library](Library/Readme.md): OmniScript content
     - [Features](Library/Features/index.md)
 
-Label consist of domain & its navigation, eg "book/text/format" = text formatting of the book
+Label consist of domain & its navigation, like "book/chapter/passage"
 
 # Rules:
 - **Always** keep documentation up to date

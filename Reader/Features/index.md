@@ -1,4 +1,4 @@
-# Implemented Features index
+# Features index
 
 ## Features List
 

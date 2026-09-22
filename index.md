@@ -5,3 +5,5 @@
 # Rules:
 - **Always** keep documentation up to date
 - **Always** sync GitHub labels
+
+Context: this is GitHub Wiki/

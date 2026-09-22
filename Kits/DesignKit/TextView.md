@@ -104,21 +104,21 @@ final class GenericResourceSelectionPluginInteraction {
 - Selection behaviors (languages right-to-left, left-to-right)
 - Dynamic Types (Text-font autosizing)
 - Anchored annotations 
-- [ ] Display line numbers
-- [ ] Display invisible characters
-- [ ] Toggle line wrapping on and off
-- [ ] Adjust the height of lines
-- [ ] Multi-cursor editing
-- [ ] Search/Replace the text
-- [ ] Spelling and Grammar
-- [ ] Dictation
-- [ ] Smooth scrolling of long content
-- [ ] Advance Content:
-  - [ ] Attributed Text
-  - [ ] Videos (Youtube, RuTube)
-  - [ ] Images
-  - [ ] Maps
-  - [ ] Custom Views
+-  Display line numbers
+-  Display invisible characters
+-  Toggle line wrapping on and off
+-  Adjust the height of lines
+-  Multi-cursor editing
+-  Search/Replace the text
+-  Spelling and Grammar
+-  Dictation
+-  Smooth scrolling of long content
+-  Advance Content:
+  -  Attributed Text
+  -  Videos (Youtube, RuTube)
+  -  Images
+  -  Maps
+  -  Custom Views
 
 ## ViewBridges (Views backing up this `TextView`)
 (this ViewBridges are only for UI & UX; so all logic shared in ViewModel, view bridges just present & interact on platforms)

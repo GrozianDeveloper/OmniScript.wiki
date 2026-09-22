@@ -1,6 +1,6 @@
 App personalization
 
 User can change:
-- Colors
+- Colors: background, 
     - [Color assosiated with Bible speaker](../../Library/Features/Bible.md)
 - Font

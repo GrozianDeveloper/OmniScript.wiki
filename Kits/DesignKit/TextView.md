@@ -22,14 +22,7 @@ Behavior changes via plugins, for easy code reuse
 - [ ] SelectionPlugin: When user selecting text. For example: customize selection behavior for the attribute
 - [ ] TapPlugin: Called when TextView tapped on AttributedText, items...). For example: user taps on link → shows self sizing popover on top of the text (tapped by the user)
 - [ ] HoverPlugin: called when cursor / finger hovers on top of the AttributedText, items... For Example: user hovered his cursor on top of the link → shows self sizing popover on top of the text
-Example with link:
-  - onPointerEvent(PointerEventType.Move): This Compose modifier tracks the mouse cursor continuously as it moves over the
-  - editor.state.textLayoutResult: This is the engine inside compose-rich-editor that knows where every letter is drawn.
-  - getOffsetForPosition(x, y): Converts the pixel coordinates of the mouse into a string index (e.g., "Cursor is at character 42").
-  - annotatedString.getUrlAnnotations(...): Checks if character 42 has a URL attached to it.
 - [ ] EditPlugin: When user edits matches (plugin it self validates matches). For example: when user writes "@" → selection popover shows (if user continues writting eg "@Gosp" → popover continuously handles writing updates) → user selects popover item (for example creates link); or when user selected text & then entered "@" to him shown popover → creates link to the item (to selected popover item)
-maybe this can help iimplement: https://github.com/krzyzanowskim/STTextView-Plugin-TextFormation/blob/main/Sources/TextFormationPlugin/TextFormationPlugin.swift, https://github.com/krzyzanowskim/STTextView-Plugin-TextFormation/blob/main/Sources/TextFormationPlugin/STTextStoringAdapter.swift
-
 ## Supported Features
 - Customization of colors and fonts
 - Selection behaviors (languages right-to-left, left-to-right)

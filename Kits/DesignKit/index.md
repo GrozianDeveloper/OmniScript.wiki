@@ -1,1 +1,1 @@
-- [[TextView]]: Show
+- [[TextView]]: Show advanced content (Article, Bible)

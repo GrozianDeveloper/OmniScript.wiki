@@ -16,6 +16,6 @@ Label consist of domain & its navigation, eg "book/text/format" = text formattin
 | - | - |
 | Reader/ | Client app |
 | Reader/Additions | Secondary features |
-| Reader/Themes | App Themes |
+| Reader/Themes | App colors, fonts (including Bible-speaker colors) |
 | Reader/Focus | Reading mode |
 | Reader/Multi-Window | Multiple app windows |

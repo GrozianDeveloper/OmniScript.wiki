@@ -3,7 +3,8 @@ GitHub Wiki for OmniScript Project
 - [Kits](Kits/index.md): Reusable technologies.
 - [Reader](Reader/Readme.md): Client app
     - [Features](Reader/Features/index.md)
-- [Library](Library/Readme.md): 
+- [Library](Library/Readme.md): OmniScript content
+    - 
 
 # Rules:
 - **Always** keep documentation up to date

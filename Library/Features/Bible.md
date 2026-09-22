@@ -3,4 +3,4 @@
 ## Format
 
 - Color assosiated with character
-Read more: 
+Read more: [Character](./Character.md)

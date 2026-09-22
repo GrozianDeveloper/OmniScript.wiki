@@ -5,7 +5,7 @@
 | feature | short description | [labels](#labels-list) |
 | - | - | - |
 | [Bible](Bible.md) | Library/Color/Bible-Speaker |
-| [Character](Character.md) | Library/Color/Bible-Speaker |
+| [Character](Character.md) | Library/Additions |
 
 ## Labels List
 

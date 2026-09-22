@@ -2,7 +2,7 @@
 
 ## Features List
 
-| feature | short description | [labels](#list) |
+| feature | short description | [labels](#labels-list) |
 
 ## Labels
 
@@ -10,9 +10,9 @@ Synced labels with GitHub
 
 Label consist of domain & its navigation, eg "book/text/format" = text formatting of the book
 
-### List
+### Labels List
 
-| label | Feature meaning |
+| label | meaning |
 | - | - |
 | Library/ | Library tehnology it self |
 | Library/Color/Bible-Speaker | Color assosiated with each Bible speaker |

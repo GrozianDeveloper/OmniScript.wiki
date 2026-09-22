@@ -1,7 +1,7 @@
 GitHub Wiki for OmniScript Project
 
 # 
-- Kits: Documentation
+- [Kits](Kits/index.md):
 [[Wiki/Kits/index|Kits]] [] - Reusable technologies
 **Always** try to reuse this technologies 
 

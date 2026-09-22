@@ -16,6 +16,6 @@ Label consist of domain & its navigation, eg "book/text/format" = text formattin
 | - | - |
 | Reader/ | Client app |
 | Reader/Additions | Secondary features |
-| Reader/themes | App Themes |
-| Reader/focus | Reading mode |
-| Reader/multi-window | Multiple app windows |
+| Reader/Themes | App Themes |
+| Reader/Focus | Reading mode |
+| Reader/Multi-Window | Multiple app windows |

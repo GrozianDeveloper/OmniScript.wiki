@@ -12,5 +12,5 @@
 
 | label | meaning |
 | - | - |
-| Library/ | Library tehnology it self |
+| Library/ | Library tehnology -  |
 | Library/Color/Bible-Speaker | Color assosiated with each Bible speaker |

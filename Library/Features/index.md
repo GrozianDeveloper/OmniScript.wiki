@@ -15,4 +15,4 @@ Label consist of domain & its navigation, eg "book/text/format" = text formattin
 | label | meaning |
 | - | - |
 | Library/ | Library tehnology |
-| Library/ | Library tehnology |
+| Library/Speaker-Color | Library tehnology |

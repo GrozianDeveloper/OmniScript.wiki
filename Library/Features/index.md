@@ -7,11 +7,9 @@
 | [Bible Speaker](Bible-speaker.md) | Library/Color/Bible-Speaker |
 | [Bible](Bible.md) | Library/Color/Bible-Speaker |
 
-## Labels
-
-### Labels List
+## Labels List
 
 | label | meaning |
 | - | - |
 | Library/ | Library tehnology - OmniScript content |
-| Library/Additions | Library tehnology - OmniScript content |
+| Library/Additions | Secondary features |

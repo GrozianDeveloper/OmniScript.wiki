@@ -5,7 +5,7 @@
 | feature | short description | [labels](#labels-list) |
 | - | - | - |
 | [Bible](Bible.md) | Text UI features, translations... | Library |
-| [Character](Character.md) | | Library/Additions |
+| [Character](Character.md) | Features realted to characters | Library/Additions |
 
 ## Labels List
 

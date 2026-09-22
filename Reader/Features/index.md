@@ -2,16 +2,14 @@
 
 ## Features List
 
-| Feature | Short description | [labels](#list) |
-| Themes | 
-## Labels
+| Feature | Description | [labels](#label-list) |
+| Themes | App fonts, colors (including Bible-speaker colors) | Reader/ |
+| Multi-Window | Multiple app windows. Sync windows | Reader/Additions |
+| Focus | Reading mode | Reader/Additions |
 
-### List
+## Label List
 
-| label | meaning |
+| label | Meaning |
 | - | - |
 | Reader/ | Client app |
 | Reader/Additions | Secondary features |
-| Reader/Themes | App fonts, colors (including Bible-speaker colors) |
-| Reader/Focus | Reading mode |
-| Reader/Multi-Window | Multiple app windows |

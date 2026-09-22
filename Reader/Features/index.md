@@ -11,5 +11,5 @@
 
 | label | Meaning |
 | - | - |
-| Reader/ | Client app |
+| Reader/ | Client app - Primary |
 | Reader/Additions | Secondary features |

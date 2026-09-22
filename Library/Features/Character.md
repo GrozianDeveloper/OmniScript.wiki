@@ -1,4 +1,3 @@
 ## Character assosiated color
 Each Bible character has color assosiated with him
-
-- Customizable 
+- [Customizable](../../Reader/Features/Personalization.md)

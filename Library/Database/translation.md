@@ -6,7 +6,7 @@ Videos: Youtube, Rutube
 
 | Attribute Name | Possible value | Notes |
 
-## Image
+## Image = i
 
 iMAPfirstCentury:800pd
 

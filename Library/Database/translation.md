@@ -13,14 +13,14 @@ Example: `i firstCentury:800pd`: Backend=default,File=firstCentury,Width=800,Loa
 
 Backend: ` `=magekit.io (default)
 File: String
-Width: any Integer=customize, 0=layout fit  
+Width: Integer, 0=layout fit  
 Loading: ``=lasy (load when visible), `p`=preload (load immidiatly)
 Cache: ``=simple (default), `d`=disk (store on disk)
 
 ## Video `v`
 
 Format: `v:{Provider}{ID}`
-Example: `v: xyz123` :
+Example: `v: xyz123` : Provider=Youtube,ID=xyz123
 
 Provider: ` `=Youtube
 ID: String

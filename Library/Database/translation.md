@@ -1,3 +1,3 @@
 | feature | original file |
-| Video: Provider=Youtube, id=xyz123 |  |
-| Image:  | |
+| Video: provider=Youtube, id=xyz123 |  |
+| Image: domain=Map, file= | |

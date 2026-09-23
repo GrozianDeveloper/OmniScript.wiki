@@ -1,6 +1,6 @@
 # Install
 
-Files from resources: [core](Library/core.md), [ui-en](Library/ui-{iso}.md), and each chosen [edition](Library/tr-{code}.md). Overview: [library](Library/library-db.md). There is no user-content database in this schema.
+Files from resources: [core](./core.md), [ui-en](./ui-{iso}.md), and each chosen [edition](./tr-{code}.md). Overview: [library](./library-db.md). There is no user-content database in this schema.
 
 ## Every app start
 
@@ -32,7 +32,7 @@ Content files are replaced on update. They are never merged with each other.
 
 Install of a packed file. Building that file from verse lines is [Add a translation](../../Library/Features/Bible.md#add-a-translation).
 
-A translation is one [edition file](Library/tr-{code}.md). `core.sqlite` and the open `ui-` file stay as they are. The picker lists files already on disk. Choosing one that is missing installs it.
+A translation is one [edition file](./tr-{code}.md). `core.sqlite` and the open `ui-` file stay as they are. The picker lists files already on disk. Choosing one that is missing installs it.
 
 1. Reader picks a `code` (KJV, RST). The file name is `tr-{code}.sqlite` with the code in lowercase (`tr-kjv.sqlite`).
 2. If that file is already in app storage, skip to attach.

@@ -24,7 +24,7 @@ Ids are logical keys across files. SQLite foreign keys are enforced only inside 
 
 These tables are not in any library file: `articles`, `article_tags`, `article_blocks`, `tags`, `speakers`, `notes`, `bookmarks`, `highlights`.
 
-Source rows: [STEP datasets](../../Library/STEP-datasets.md). Credit "STEP Bible" → [www.STEPBible.org](http://www.stepbible.org) on every screen that shows this data.
+Source rows: [STEP datasets](../../Library/STEPData/Readme.md). Credit "STEP Bible" → [www.STEPBible.org](http://www.stepbible.org) on every screen that shows this data.
 
 ---
 

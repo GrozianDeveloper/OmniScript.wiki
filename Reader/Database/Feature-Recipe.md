@@ -102,4 +102,4 @@ Columns: [`tr_meta`](./tr-{code}.md#tr_meta) (`code`, `language`, `name`, `metho
 3. Show the short line, then longer writeups, from the UI file.
 4. Family map walks `proper_noun_relations` up and down. Filter by book uses `proper_noun_references` → `verses`.
 
-Columns: `lexicon_entries.u_strong` → `proper_nouns.u_strong` → `proper_noun_names` → `proper_noun_references.verse_id` → `ui.proper_noun_text.briefest` … `article` → `proper_noun_relations.relation_type`.
+Columns: [`lexicon_entries.u_strong`](./core.md#lexicon_entries-u_strong) → [`proper_nouns.u_strong`](./core.md#proper_nouns-u_strong) → [`proper_noun_names`](./core.md#proper_noun_names) → [`proper_noun_references.verse_id`](./core.md#proper_noun_references-verse_id) → [`ui_proper_noun_text`](./ui-{iso}.md#ui_proper_noun_text) → [`proper_noun_relations.relation_type`](./core.md#proper_noun_relations-relation_type). Writeup: [Character](../../Library/Features/Character.md).

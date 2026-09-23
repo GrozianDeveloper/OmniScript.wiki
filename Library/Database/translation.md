@@ -35,7 +35,9 @@ Example: `1`: Number=1
 ## Text Style `s`
 
 Format: `s{Style}`
-Example: `sB`: Number=1
+Example: `sB`: Style=B
+
+- Style: 
 
 ## Strong's Concordance `G` / `H`
 

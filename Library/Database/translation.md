@@ -22,11 +22,11 @@ cache=store on disk
 provider=Youtube
 id=xyz123
 
-## Verse
+## Verse `v`
 
 number=1
 
-## Text Style
+## Text Style 
 
 ## Strong's Concordance
 

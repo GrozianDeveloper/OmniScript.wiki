@@ -9,13 +9,13 @@ Videos: Youtube, Rutube
 ## Image `i`
 
 Format: `i{Backend}{File}:{Width}{Loading}{Cache}`
-Example: `i firstCentury:800pd` (Backend=default,File=firstCentury,Width=800,Loading=)
+Example: `i firstCentury:800pd` (Backend=default,File=firstCentury,Width=800,Loading=preload,Cache=)
 
 Backend: ` `=magekit.io (default)
 File: String
 Width: Integer
-Loading: ``=Lasy (load when visible), `p`=Preload (load immidiatly)
-Cache: ``=Simple (default), `d`=Disk (store on disk)
+Loading: ``=lasy (load when visible), `p`=preload (load immidiatly)
+Cache: ``=simple (default), `d`=disk (store on disk)
 
 ## Video `v`
 

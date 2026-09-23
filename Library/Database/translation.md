@@ -14,7 +14,7 @@ Example: `ipd800firstCentury`: Loading=preload,Cache=default,Backend=default,Wid
 - Loading: ``=lasy (load when visible), `p`=preload (load immidiatly)
 - Cache: ``=simple (default), `d`=disk (store on disk)
 - Backend (always Uppercased, cant end with Integer): ` `=magekit.io (default)
-- File(cant start with): String
+- File(cant start with Integer): String
 - Width: Integer=, ``=layout fit  
 
 ## Video `v`

@@ -8,7 +8,7 @@ Videos: Youtube, Rutube
 
 ## Image `i`
 
-Format: `i{Backend}{File}{}`; eg: `i firstCentury:800pd`
+Format: `i{Backend}{File}:{Width}`; eg: `i firstCentury:800pd`
 
 Backend: ` `=magekit.io (default)
 File: String

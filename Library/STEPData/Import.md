@@ -13,10 +13,9 @@ store(raw):
   take the first Strong token only          # "G0737 (G0575+G0737)" → G0737
   drop a trailing comma
   drop wrappers "{ }" "+" "\"
-  if the token is only digits:
-      5 digits → Hebrew   # TTESV <07225>
-      4 digits → Greek    # TTESV <0976>
-      then continue
+  if the token is only digits:          # TTESV has no G/H
+      5 digits → prefix H               # <07225>
+      4 digits → prefix G               # <0976>
   match ^([GH])([0-9]+)([A-Za-z]?)$
   return prefix + decimal(digits) + letter  # decimal strips leading zeros; letter unchanged
 ```

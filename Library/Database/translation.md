@@ -6,7 +6,11 @@ name=possible value
 
 iMAPfirstCentury:800pd
 
-domain=MAP, file=firstCentury, width=800, loading=preload, cache=store on disk
+domain=MAP
+file=firstCentury
+width=800
+loading=preload
+cache=store on disk
 
 ## Video
 

@@ -47,9 +47,6 @@ Already in the database, once:
 | Dictionary cites                                   | `[ui_lexicon_text.definition_html](../../Reader/Database/ui-{iso}.md#ui_lexicon_text)` (`ref` → verse chip)                      |
 | Numbering rules                                    | `[versification_mappings](../../Reader/Database/core.md#versification_mappings)`                                                 |
 
-
-A translation does not carry a shortcut catalog, and it does not repeat those references so that "every translation has every cite." [Bible shortcuts](../Features/Bible.md#7-bible-shortcuts) resolve through `books` + the verse-id formula. Edition notes that point at another verse are the optional `x` markup below, and only where this publisher wrote a cite.
-
 ## Markup inside `Text`
 
 

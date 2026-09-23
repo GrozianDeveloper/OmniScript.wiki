@@ -37,7 +37,7 @@ Example: `1`: Number=1
 Format: `s{Font}{Style}`
 Example: `s`: Style=body
 
-- Font: ``=body (default)
+- Font: ``=body (default),
 - Style: `i`=italic, `_`=underline, `m`=monospaced, 
 
 ## Strong's Concordance `G` / `H`

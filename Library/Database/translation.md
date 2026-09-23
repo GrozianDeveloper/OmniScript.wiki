@@ -1,7 +1,4 @@
 
-Example:
-
-| feature | original file |
 
 ## Image
 

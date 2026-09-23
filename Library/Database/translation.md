@@ -10,7 +10,7 @@ Videos: Youtube, Rutube
 
 iMAPfirstCentury:800pd
 
-| Doman | |
+| Doman | K |
 domain=MAP
 file=firstCentury
 width=800

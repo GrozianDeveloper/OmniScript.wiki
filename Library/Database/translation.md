@@ -1,5 +1,6 @@
 Image Hosting: imagekit.io
-Text fields
+Text files: GitHub
+Videos: Youtube & Rutube
 
 # Translation Attribute
 

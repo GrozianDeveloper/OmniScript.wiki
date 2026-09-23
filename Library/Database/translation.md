@@ -9,7 +9,7 @@ Videos: Youtube, Rutube
 ## Image `i`
 
 Format: `i{Backend}{File}:{Width}{Loading}{Cache}`
-Example: `i firstCentury:800pd` (Backend=default, )
+Example: `i firstCentury:800pd` (Backend=default,File=firstCentury,)
 
 Backend: ` `=magekit.io (default)
 File: String

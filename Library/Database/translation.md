@@ -34,11 +34,11 @@ Example: `1`: Number=1
 
 ## Text Style `s`
 
-Format: `s{Style}`
+Format: `s{Font}{Style}`
 Example: `s`: Style=B
 
 - Font: ``=Body (default)
-- Font: ``=Body (default)
+- Style: ``=Body (default)
 
 ## Strong's Concordance `G` / `H`
 

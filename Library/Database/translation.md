@@ -11,7 +11,7 @@ Videos: Youtube, Rutube
 Format: `i{Loading}{Cache}{Width}{Backend}{File}`
 Example: `ipd800firstCentury`: Backend=default,File=firstCentury,Width=800,Loading=preload,Cache=default; `idfirstCentury`, Loading=Default
 
-- Backend: ` `=magekit.io (default)
+- Backend(always Uppercased): ` `=magekit.io (default)
 - File: String
 - Width: Integer=, ``=layout fit  
 - Loading: ``=lasy (load when visible), `p`=preload (load immidiatly)

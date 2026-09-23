@@ -35,10 +35,10 @@ Example: `1`: Number=1
 ## Text Style `s`
 
 Format: `s{Font}{Style}`
-Example: `s`: Style=B
+Example: `s`: Style=body
 
-- Font: ``=Body (default)
-- Style: `i`=Italic, `_`=underline
+- Font: ``=body (default)
+- Style: `i`=italic, `_`=underline
 
 ## Strong's Concordance `G` / `H`
 

@@ -87,7 +87,7 @@ Zero-padding is not stored. STEP itself uses three different pads: lexicon/TAGNT
 ### Image `i`
 
 Format: `i{Loading}{Cache}{Backend}{Width}{File}`
-Example: `ipd800firstCentury` — preload, disk, default backend, width 800, file `firstCentury`. `idfirstCentury` — lazy, default cache, default backend, layout width.
+Example: `ipd800firstCentury` — preload, disk, Backend=default, Width=800, File=`firstCentury`. `idfirstCentury` — lazy, default cache, default backend, layout width.
 
 
 | Piece   | Values                                                      |

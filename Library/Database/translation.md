@@ -10,13 +10,11 @@ Videos: Youtube, Rutube
 
 iMAPfirstCentury:800pd
 
-| Backend | ``=imagekit.io | |
-| Domain | | Not implemented yet |
-| File | | |
-| Width | | :Integer |
-width=800
-loading=preload
-cache=store on disk
+Backend: ``=magekit.io (default)
+File: String
+Width: Integer
+Loading: ``=Lasy, `p`=Preload (load immidiatly)
+Cache: ``=simple (default), `d`=Disk (store on disk)
 
 ## Video `v`
 

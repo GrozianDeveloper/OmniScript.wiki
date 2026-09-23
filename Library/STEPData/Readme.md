@@ -9,7 +9,20 @@ All files are UTF-8, tab-separated (`.txt`). Two record shapes occur:
 - **Single-line records** — one row = one record, identical columns every row (TAGNT, TAHOT, TVTMS).
 - **Multi-line ("$") records** — a header line starting with a field, followed by tab-indented sub-record lines. Used by TIPNR. A line starting with `$` opens a new record; lines starting with `–` or a tab are sub-records of the header above them.
 
-This doc is the join-key reference for `mobile-db.md`: every table there cites the exact source column it was built from.
+This doc is the join-key reference for the on-device files in [library databases](../Reader/Database/library-db.md): [core](../Reader/Database/core.md), [tr-{code}](../Reader/Database/tr-{code}.md), [ui-{iso}](../Reader/Database/ui-{iso}.md). Book shelf numbers (`Gen` = 1 … `Rev` = 92) and the verse-id formula live in core. `books.abbreviation` is the STEP code (`Jhn`, `Psa`, `Ezk`).
+
+### Where a source row lands
+
+| Source | Core (`core.sqlite`) | English UI file (`ui-en.sqlite`) | A Bible edition (`tr-{code}.sqlite`) |
+| --- | --- | --- | --- |
+| TAGNT, TAHOT | `original_words`, `original_word_morphemes` | `word_glosses` (English gloss; Spanish gloss is `ui-es`, not a second column) | — |
+| TBESG, TBESH | `lexicon_entries` (numbers, headword, links) | `lexicon_text` | — |
+| TEGMC, TEHMC | `morph_codes` (code and slots) | `morph_text` | — |
+| TIPNR | `proper_nouns`, `proper_noun_names`, `proper_noun_references`, `proper_noun_relations` | `proper_noun_text`, `name_text` | — |
+| TVTMS | `versification_mappings` | `versification_text` | `meta.versification_tradition` chooses which rows apply |
+| A published Bible text | — | — | `verses.text` for that edition only |
+
+Hebrew and Greek stay in one core file. Another interface language or another Bible edition is another file. See the Reader database doc for every column and the feature order.
 
 ---
 

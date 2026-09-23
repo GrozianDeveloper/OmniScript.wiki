@@ -1,149 +1,145 @@
-# Text
+# Bible features
 
-## Format
+Dataset columns: [STEP datasets](../STEP-datasets.md). On-device tables: [library databases](../../Reader/Database/library-db.md). Links below open the matching table.
 
-- Color assosiated with character
-Read more: [Character](./Character.md#character-assosiated-color)
+Hebrew and Greek stay in `core.sqlite`. Each Bible edition is `tr-{code}.sqlite`. Each interface language is `ui-{iso}.sqlite`.
 
-# Bible App — Feature Implementation Guide
-
-Cross-references: dataset columns → `STEP-datasets.md`; on-device tables → `mobile-db.md`. Every feature below is single-Swift-codebase (SwiftUI + Skip Lite → Android), with platform-specific notes called out where they diverge.
+Not in this library: articles, article tags, article blocks, tags, speakers, notes, bookmarks, highlights.
 
 ---
 
-## 1. Word Details Popover
+## 1. Word details
 
-**Data:** `original_words` + `original_word_morphemes` + `lexicon_entries` + `morph_codes` (`mobile-db.md` §original_words…morph_codes).
+**Simple:** tap a word, see the original form, a short meaning, grammar, and a dictionary paragraph.
 
-**Flow:** tap a word → resolve `verse_id` + `word_index` → single indexed query joins morpheme(s) → lexicon → morph code. Hebrew words may return 2–3 morphemes (prefix/root/suffix); render as a small horizontal strip of chips, one per morpheme, each independently tappable to re-open the popover scoped to that morpheme.
+**Data, in order:**
 
-**UI:** a `.popover`/sheet with three sections, matching the three plain-English tiers already stored in the data:
-1. Header — headword, transliteration, one-line gloss.
-2. Grammar — `morph_codes.plain_gloss` by default; a small "Advanced" toggle swaps in `plain_label` then raw `code` (Deep Morphological Breakdown, §4, is this same popover in its expanded state — don't build two components).
-3. Lexicon — `definition_html` rendered via `AttributedString(html:)` (strip `<ref=...>` tags into tappable verse chips rather than plain links).
+1. [original_words](../../Reader/Database/core.md#original_words) — `verse_id` + `word_index`
+2. [original_word_morphemes](../../Reader/Database/core.md#original_word_morphemes) — prefix / root / suffix
+3. [lexicon_entries](../../Reader/Database/core.md#lexicon_entries) — headword, Strong ids
+4. [morph_codes](../../Reader/Database/core.md#morph_codes) — code and slots
+5. [ui_lexicon_text](../../Reader/Database/ui-{iso}.md#ui_lexicon_text) — gloss and article in the interface language
+6. [ui_morph_text](../../Reader/Database/ui-{iso}.md#ui_morph_text) — `plain_gloss` by default; advanced uses `plain_label`, then raw `code`
 
-If the morpheme's `lexicon_entry_id` also has a `proper_nouns` row (via the shared uStrong space), show a "This is a name — see [Name]" chip instead of/alongside the lexicon body → routes into §2.
+Hebrew often returns two or three chips. Greek is usually one. Each chip can be tapped on its own.
 
-**Platform:** SwiftUI `.popover` on iPad/Mac (anchored to the word), a bottom sheet on iPhone/Android (Skip Lite maps `.sheet` to a Material bottom sheet automatically). Popover content must respect Dynamic Type — this is why grammar/gloss/definition are three separately-sized text blocks, not one flowed paragraph.
+If `lexicon_entries.u_strong` matches `proper_nouns.u_strong`, show a name chip that opens §2. Confirm the person with the current `verse_id` so two people who share a name stay apart.
 
----
-
-## 2. Name Standardization
-
-**Data:** `proper_nouns` / `proper_noun_names` / `proper_noun_references` (`mobile-db.md`).
-
-**Flow:** the Word Details popover, when the tapped word is a proper noun, shows the `briefest` string inline and a "Full profile" button. Tapping opens a Name Detail screen showing `brief` → `short` → `article` progressively (accordion, not all expanded at once — `article` text can be long).
-
-**Cross-identity handling:** because `dStrong` disambiguates (e.g. three Herods), the popover must show *which* Herod based on the `verse_id` it was tapped from — resolve via `proper_noun_references.verse_id = <this verse>`, not just by name string. This is the whole point of TIPNR's disambiguation; a naive "search by English name" would merge them.
-
-**"Every verse this person appears in":** query `proper_noun_references` for every `proper_noun_names` row belonging to this `proper_noun_id`, unioned across all name-spellings (a person can be "Simon", "Peter", "Cephas" — the `– Total` sub-record in TIPNR already rolls this up).
+Popover on iPad and Mac, bottom sheet on iPhone and Android. Three text sizes (title, grammar, article) so Dynamic Type can scale them.
 
 ---
 
-## 3. Modernized Lexicon (replacing flat Strong's)
+## 2. Name standardization
 
-**Data:** `lexicon_entries` (`STEP-datasets.md` §3–§4).
+**Simple:** one person, even when the Bible spells the name three ways.
 
-This isn't a separate screen — it's the lexicon body inside §1's popover, plus a standalone **Lexicon Browser** (alphabetical/Strong's-number list, searchable) for users who want to study words independent of a specific verse. Key implementation point: **never key UI state off a bare Strong's number** (`G0026`) — always resolve to `lexicon_entries.id` first, since a bare number can be ambiguous (multiple disambiguated senses share one `e_strong`). The Lexicon Browser groups by `e_strong` and shows each `d_strong` sense as a sub-row when there's more than one.
+**Data:** [proper_nouns](../../Reader/Database/core.md#proper_nouns), [proper_noun_names](../../Reader/Database/core.md#proper_noun_names), [proper_noun_references](../../Reader/Database/core.md#proper_noun_references). Prose in [ui_proper_noun_text](../../Reader/Database/ui-{iso}.md#ui_proper_noun_text) (`briefest` → `brief` → `short` → `article`) and [ui_name_text](../../Reader/Database/ui-{iso}.md#ui_name_text) `translated_name`.
 
----
-
-## 4. Deep Morphological Breakdown
-
-Implemented as the "Advanced" state of §1's Grammar section — see there. The only additional UI is a compact **parse-string legend** (tap `V-AAI-3S` → inline expansion showing `Verb · Aorist · Active · Indicative · 3rd · Singular`, color-coding each part) so users learn the code system over time instead of only ever seeing the translated sentence.
+Open the short chip from §1, then longer sections on demand. "Every verse" is every reference under every spelling of that `proper_noun_id`.
 
 ---
 
-## 5. Translation Selection
+## 3. Lexicon browser
 
-**Data:** `translations.method_scale`, `short_description` (`mobile-db.md`).
+**Simple:** look up a word without standing in a verse.
 
-**UI:** the translation picker list shows, under each translation's name, its one-line description plus a small horizontal indicator: a track from **word-to-word** to **thought-to-thought** with a dot at `method_scale`. This is a static, curated value per translation (not derived from STEP data — set once when a translation is added to the catalog) but stored the same as everything else so the UI code doesn't special-case it.
-
-Keep the indicator purely visual + a `VoiceOver` label ("word-for-word translation" / "balanced" / "thought-for-thought translation") — don't rely on position alone for accessibility.
+Same [lexicon_entries](../../Reader/Database/core.md#lexicon_entries) plus [ui_lexicon_text](../../Reader/Database/ui-{iso}.md#ui_lexicon_text). Group rows by `e_strong`. Show each `d_strong` as its own row. Screens store `lexicon_entries.id`, not the bare Strong number.
 
 ---
 
-## 6. Sophisticated Original-Language Semantic Search
+## 4. Deep morphology
 
-**Data:** `lexicon_entries` FTS5 index (`gloss` + stripped `definition_html`) joined through `original_word_morphemes` → `original_words` → `verses` (`mobile-db.md`).
+**Simple:** the advanced state of the grammar block in §1.
 
-**Flow:** user searches "agape love" → FTS5 match against `lexicon_entries` → collect matching `lexicon_entry_id`s → join to every `original_word_morphemes` row with that id → join to `verses` → for display, join to whichever `translation_id` the user is currently reading, **not** to the original-language translation, so results show the user's own Bible text with the matched original word highlighted inline. This is what delivers "search a Greek root, see it regardless of English/Russian wording."
-
-Because this crosses ~150k word rows, the query must go lexicon → morpheme → word (small result set) rather than word → lexicon (full scan); index `original_word_morphemes.lexicon_entry_id` accordingly (already specified in `mobile-db.md`).
-
-**Search-in-progress UX:** debounce input, run against FTS5 only (never a `LIKE '%...%'` scan) — this stays fast even on older Android devices via Skip Lite's SQLite binding.
+Legend reads [morph_codes](../../Reader/Database/core.md#morph_codes) slots (`function`, `tense_stem`, `voice`, `mood_form`, `person`, `number`, `gender`) and shows [ui_morph_text](../../Reader/Database/ui-{iso}.md#ui_morph_text) for the words. Empty slots stay hidden.
 
 ---
 
-## 7. Speaker Highlighting (Multi-Character)
+## 5. Choose a translation
 
-**Data:** `speakers`, `speaker_spans` (`mobile-db.md`) — **flagged data gap**: no STEP dataset provides speaker attribution. Options, in order of effort: (a) manually tag major speakers for a first release (God, Jesus, named prophets/apostles) using the reading screen itself as the tagging tool in a debug build; (b) license/find an existing open speaker-attribution dataset and import it as another `speaker_spans` seed table; (c) crowd-source via the Article-editing UI, treating a "speaker tag" as a special article-block annotation type.
+**Simple:** pick a Bible edition without changing the interface language.
 
-**Rendering:** `speaker_spans` resolves to word-index ranges; the reading screen's text renderer (the same `TextViewModel` from `text-editor-kit`) applies `speaker.color_hex` as a foreground/background tint per span, exactly like a `selectionHighlightColor` on an `ArticleBlock` — reuse that pipeline rather than building a second one. Colors are looked up once per `speaker_id` and cached, so they stay visually consistent across every book/chapter without per-verse recomputation.
+**Data:** one row in [tr_meta](../../Reader/Database/tr-{code}.md#tr_meta): `name`, `short_description`, `method_scale` (0 word-for-word … 100 thought-for-thought), `language`.
 
-**Accessibility:** color alone must not carry the only signal — add an optional "speaker label" toggle (small caption above each speaker change) for colorblind users / VoiceOver, which reads the speaker name aloud before the span's text.
+The picker lists installed `tr-` files. Installing an edition is adding a file. `method_scale` is chosen when the edition is packed, not computed from STEP.
 
----
-
-## 8. Bible Shortcuts (verse references)
-
-**Data:** `books` (for the abbreviation → `osis_code` lookup), `verses`.
-
-**Flow:** a lightweight parser recognizes reference-shaped text (`Jhn 3:16`, `1 Cor 13`, `Gen.1.1-2.3`) anywhere it appears — search bar, article text, pasted text, even the system share sheet via an iOS/macOS **Share Extension** and an Android equivalent (Skip Lite: an Android `Intent` filter) — and turns it into a tappable/navigable link resolving straight to a `verses` row. Reuse the same abbreviation table that TAGNT/TAHOT/TIPNR references already use (`STEP-datasets.md` Data-format note) so parsing and data are never out of sync.
-
-**Platform-specific entry points:** iOS Shortcuts app action ("Open verse in [App]"), macOS Services menu item (select a reference anywhere on the Mac → right-click → "Open in [App]"), Android equivalent via App Actions/Shortcuts API.
+VoiceOver speaks a band (word-for-word / balanced / thought-for-thought), not the dot's position alone.
 
 ---
 
-## 9. Multiple Translations
+## 6. Search by original meaning
 
-Covered structurally in `mobile-db.md` (`translations` / `translation_verses`). Feature-level UI: a translation switcher accessible without leaving the reading screen (toolbar picker), and a **side-by-side / interlinear stacked mode** reusing the same verse-row layout as Translation Comparison (§10) but with the *user's chosen* translations instead of Standard-vs-tradition columns.
+**Simple:** search "love" or "любовь" and find the verses that use that Hebrew or Greek word, whatever the open Bible says.
 
----
+1. FTS in [ui_lexicon_text](../../Reader/Database/ui-{iso}.md#ui_lexicon_text) (`gloss`, plain definition) for the interface language. If that file has no row, use `ui-en`.
+2. Take `lexicon_entry_id`s.
+3. [original_word_morphemes](../../Reader/Database/core.md#original_word_morphemes) `lexicon_entry_id` → [original_words](../../Reader/Database/core.md#original_words) → [verses](../../Reader/Database/core.md#verses).
+4. Show [tr_verses](../../Reader/Database/tr-{code}.md#tr_verses) `text` for the open edition and mark the original word.
 
-## 10. Translation Comparison
+Walk lexicon → morpheme → word. The morpheme index on `lexicon_entry_id` is what keeps this small.
 
-**Data:** `versification_mappings` (`STEP-datasets.md` §6, `mobile-db.md`).
-
-**Flow:** resolving "which verse in Translation B corresponds to verse N in Translation A" is **not** always a 1:1 `verse_id` match — it can be a merge, split, or renumber. Algorithm:
-1. Look up `standard_verse_id = N`.
-2. Query `versification_mappings` for rows where `standard_verse_id = N` and `source_type` matches Translation B's tradition (each translation's catalog entry needs a `tradition` tag — Hebrew/Latin/Greek/Eng-KJV — added alongside `method_scale`).
-3. Apply `action`: `keep` → same verse; `merge`/`concatenation` → span multiple `translation_verses` rows into one display block; `renumber` → show the alternate number as a small superscript badge (from `versification_note`) rather than silently reflowing, so users aren't confused why "verse 25" in one column lines up with "verse 1" in another.
-4. Only evaluate `tests` (the conditional rule string) when present — the vast majority of verses skip straight from step 1 to a trivial `keep`.
-
-**UI:** parallel scrolling columns, locked together by `standard_verse_id`, not by row index — this is the detail that makes Psalms/Malachi (the traditions' worst offenders) actually align.
+Keyword search inside one edition is different: FTS on that file's `tr_verses.text` only.
 
 ---
 
-## 11. Highlight Words Added for Readability (Interlinear / Translation Transparency)
+## 7. Bible shortcuts
 
-**Data:** `original_words.added_for_readability`, `editions_bitmask` (`mobile-db.md`).
+**Simple:** `Jhn 3:16` or `1Co 13` opens that verse.
 
-**UI:** an interlinear toggle on the reading screen renders each translated word with a subtle underline/italic style when its backing `original_words` row has `added_for_readability = true` (no original-language anchor) — e.g. English "is" inserted where Hebrew has no copula. A second, independent toggle shows the **gloss column** beneath each original word (the classic interlinear look) for users who want the full word-by-word view rather than just the readability markers inline.
+1. Match the book token to [books.abbreviation](../../Reader/Database/core.md#books-abbreviation), or to [ui_book_names.abbreviation](../../Reader/Database/ui-{iso}.md#ui_book_names-abbreviation) when the label is translated.
+2. Build `verse_id` = `book_id * 10000000 + chapter * 10000 + verse * 10 + subverse` (`subverse` 0 whole, 1 = a, 2 = b).
+3. Open [verses](../../Reader/Database/core.md#verses).
 
-Keep these as two separate toggles (transparency markers vs. full interlinear layout) — most users studying a single passage want the first without the visual weight of the second.
-
----
-
-## 12. Family Tree Map
-
-**Data:** `proper_noun_relations`, filtered via `proper_noun_references` → `verses` (`mobile-db.md`).
-
-**Graph construction:** `proper_noun_relations` is a self-referencing edge list (`parent_male/parent_female/sibling/partner/offspring`). Build the visible graph with a **recursive CTE** rooted at the tapped person, walking both directions (ancestors via `related_proper_noun_id`, descendants via `proper_noun_id`) up to a configurable depth — don't materialize the whole-Bible tree in memory at once; it's large and most views only need a few generations either side.
-
-**Filters:**
-- *Branch* (e.g. "only David's branch"): re-root the recursive CTE at that person and only traverse `offspring`/`sibling` edges downward.
-- *Text range* (e.g. "who begat whom in Luke 3"): pre-filter the edge list to only `proper_noun_relations` rows whose `proper_noun_id` has a `proper_noun_references` hit inside the given book/chapter/verse range, then lay out only that induced subgraph.
-
-**Rendering:** a custom force-directed or generation-ranked layout (SwiftUI `Canvas`, not a third-party graph library, to keep Skip Lite parity) — generation rank comes for free from CTE depth, so a simple layered/tree layout (Sugiyama-style, top = ancestors) is enough; a true force-directed layout isn't necessary and would fight against genealogical readability anyway.
-
-**Navigation:** tapping any node re-centers the graph on that person (same recursive query, new root) and pushes it as a navigation entry so back/forward works; tapping a `proper_noun_references` chip jumps straight into the Bible reading screen at that verse.
+`Jhn` is book 69, so John 3:16 is `690030160`. OT and NT codes are the first three letters, except `Jdg`, `Sng`, `Ezk`, `Jol`, `Nam`, `Mrk`, `Jhn`, `Php`, `Phm`, `Jas`, `1Jn`, `2Jn`, `3Jn`. Apocrypha and alternate manuscripts use their STEP codes (`EsG`, `LJe`, `JsA`).
 
 ---
 
-## Cross-cutting notes
+## 8. Several editions
 
-- **Accessibility:** every feature above that relies on color (Speaker Highlighting, Translation Transparency markers, Family Tree Map generation bands) needs a non-color-dependent fallback (label, pattern, or shape) — bake this into each component's design, not as a later pass.
-- **Offline-first:** all STEP-derived tables are static and bundled; none of these features requires network access. Only iCloud sync (user data) and any future "check for dataset updates" mechanism touch the network.
-- **Reuse over duplication:** §1/§4 share one popover component; §9/§10 share one verse-row layout; §7's rendering reuses the existing `ArticleBlock` highlight pipeline from `text-editor-kit`. Building these as one component each, parameterized by data source, is what keeps the single-codebase promise (SwiftUI + Skip Lite) realistic across iOS/macOS/Android.
+**Simple:** switch edition, or put two editions side by side. Verse ids stay the same.
+
+Attach a second `tr-` file. Same verse-row layout as §9. Interlinear glosses come from [ui_word_glosses](../../Reader/Database/ui-{iso}.md#ui_word_glosses), not from the edition file, so KJV and ESV share one English gloss file.
+
+---
+
+## 9. Verse numbers that differ
+
+**Simple:** Psalm numbers and a few Old Testament verses do not match across editions. Line the columns up by the standard verse, then show the other number.
+
+1. Standard verse id of the row on screen.
+2. [tr_meta.versification_tradition](../../Reader/Database/tr-{code}.md#tr_meta-versification_tradition) of the other edition. `standard` means no mapping.
+3. [versification_mappings](../../Reader/Database/core.md#versification_mappings) where `standard_verse_id` matches and `source_type` is that tradition.
+4. `keep` — same verse. `renumber` — badge from [ui_versification_text.versification_note](../../Reader/Database/ui-{iso}.md#ui_versification_text-versification_note). `merge` or `concatenation` — one column spans several [tr_verses](../../Reader/Database/tr-{code}.md#tr_verses) rows.
+5. Evaluate `tests` only when that cell is not empty.
+
+Columns scroll locked to `standard_verse_id`.
+
+---
+
+## 10. Words added for readability
+
+**Simple:** mark English words the translators added, and optionally fade Greek words missing from one printed edition.
+
+**Data:** [added_for_readability](../../Reader/Database/core.md#original_words-added_for_readability) (1 = supplied word). [editions_bitmask](../../Reader/Database/core.md#original_words-editions_bitmask) (Greek editions; Hebrew is 0).
+
+Two switches: readability marks, and full interlinear (`surface_text` plus [ui_word_glosses.gloss](../../Reader/Database/ui-{iso}.md#ui_word_glosses-gloss)).
+
+---
+
+## 11. Family map
+
+**Simple:** from a person, show parents, partner, and children, and limit that to one book if asked.
+
+**Data:** [proper_noun_relations](../../Reader/Database/core.md#proper_noun_relations) (`parent_male`, `parent_female`, `sibling`, `partner`, `offspring`, plus `qualifier`). Both id columns are indexed so the walk goes up and down.
+
+Recursive walk from the tapped person, a few generations, not the whole Bible. Branch filter keeps offspring and sibling edges. Book filter keeps people who have a [proper_noun_references](../../Reader/Database/core.md#proper_noun_references) hit in that range of [verses](../../Reader/Database/core.md#verses).
+
+Tap a node to re-center. Tap a verse chip to open §7's destination verse.
+
+---
+
+## Shared
+
+- Offline. These files ship with the app or download once.
+- §1 and §4 are one popover. §8 and §9 are one verse row.
+- A new interface language is a new `ui-` file. A new Bible edition is a new `tr-` file. Core stays as it is.

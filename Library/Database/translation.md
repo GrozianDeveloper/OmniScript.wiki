@@ -42,5 +42,7 @@ Example: `s`: Style=body
 
 ## Strong's Concordance `G` / `H`
 
+Format: ``
+
 Type=G,H
 Number=integer; 

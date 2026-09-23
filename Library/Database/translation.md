@@ -125,9 +125,9 @@ Format: `s{Font}{Style}`
 Example: `s` — body. `sTi` — title, italic
 
 
-| Piece | Values                                                                                                 |
-| ----- | ------------------------------------------------------------------------------------------------------ |
-| Font  | empty = body, `T` title, `H` header, `S` subheader, `C` caption, `F` footnote. Always uppercase letter |
-| Style | optional: `i` italic, `_` underline, `m` monospaced                                                    |
+| Piece | Values                                                                                                              |
+| ----- | ------------------------------------------------------------------------------------------------------------------- |
+| Font  | empty = body, `T` title, `T2` title2, `H` header, `S` subheader, `C` caption, `F` footnote. Always uppercase letter |
+| Style | optional: `i` italic, `_` underline, `m` monospaced                                                                 |
 
 

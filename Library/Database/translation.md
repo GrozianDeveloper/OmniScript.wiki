@@ -21,7 +21,7 @@ Cache: ``=simple (default), `d`=disk (store on disk)
 
 Format: `v:{Provider}{ID}`; eg: `v:yxyz123`
 
-Provider: `y`=Youtube
+Provider: ``=Youtube
 ID: String
 
 ## Verse `v`

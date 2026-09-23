@@ -10,7 +10,7 @@ Videos: Youtube, Rutube
 
 iMAPfirstCentury:800pd
 
-| Doman | K |
+| Doman | imagekit.io=K |
 domain=MAP
 file=firstCentury
 width=800

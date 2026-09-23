@@ -1,6 +1,8 @@
 # Bible features
 
-Dataset columns: [STEP datasets](../STEP-datasets.md). On-device tables: [library databases](../../Reader/Database/library-db.md). Links below open the matching table.
+Dataset columns: [STEP datasets](../STEPData/Readme.md). On-device tables: [library databases](../../Reader/Database/library-db.md). Reader checklist: [Bible](../../Reader/Features/Bible.md). Steps: [Feature recipe](../../Reader/Database/Feature-Recipe.md). Edition source file: [translation](../Database/translation.md).
+
+Links below open the matching table.
 
 Hebrew and Greek stay in `core.sqlite`. Each Bible edition is `tr-{code}.sqlite`. Each interface language is `ui-{iso}.sqlite`.
 

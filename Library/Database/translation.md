@@ -1,5 +1,6 @@
+# Translation Attribute
 
-name=value
+name=possible value
 
 ## Image
 

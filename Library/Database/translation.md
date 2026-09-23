@@ -32,21 +32,6 @@ Do not write the verse's own book, chapter, or number again inside `Text`. The b
 
 A missing verse line means this edition has no sentence there.
 
-## Not in this file
-
-Already in the database, once:
-
-
-| Data                                               | Where                                                                                                                            |
-| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Book codes (`Jhn`, `1Co`) and every standard verse | `[books.abbreviation](../../Reader/Database/core.md#books-abbreviation)`, `[verses](../../Reader/Database/core.md#verses)`       |
-| Localized shortcut labels                          | `[ui_book_names.abbreviation](../../Reader/Database/ui-{iso}.md#ui_book_names-abbreviation)`                                     |
-| Hebrew / Greek tokens                              | `[original_words](../../Reader/Database/core.md#original_words)`                                                                 |
-| Sense, person, family                              | `[lexicon_entries](../../Reader/Database/core.md#lexicon_entries)`, `[proper_nouns](../../Reader/Database/core.md#proper_nouns)` |
-| Name occurrences                                   | `[proper_noun_references.verse_id](../../Reader/Database/core.md#proper_noun_references-verse_id)`                               |
-| Dictionary cites                                   | `[ui_lexicon_text.definition_html](../../Reader/Database/ui-{iso}.md#ui_lexicon_text)` (`ref` → verse chip)                      |
-| Numbering rules                                    | `[versification_mappings](../../Reader/Database/core.md#versification_mappings)`                                                 |
-
 ## Markup inside `Text`
 
 
@@ -121,3 +106,17 @@ Example: `s` — body. `sTi` — title, italic
 | Style | optional: `i` italic, `_` underline, `m` monospaced                                                                              |
 
 
+## Not in this file
+
+Already in the database, once:
+
+
+| Data                                               | Where                                                                                                                            |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Book codes (`Jhn`, `1Co`) and every standard verse | `[books.abbreviation](../../Reader/Database/core.md#books-abbreviation)`, `[verses](../../Reader/Database/core.md#verses)`       |
+| Localized shortcut labels                          | `[ui_book_names.abbreviation](../../Reader/Database/ui-{iso}.md#ui_book_names-abbreviation)`                                     |
+| Hebrew / Greek tokens                              | `[original_words](../../Reader/Database/core.md#original_words)`                                                                 |
+| Sense, person, family                              | `[lexicon_entries](../../Reader/Database/core.md#lexicon_entries)`, `[proper_nouns](../../Reader/Database/core.md#proper_nouns)` |
+| Name occurrences                                   | `[proper_noun_references.verse_id](../../Reader/Database/core.md#proper_noun_references-verse_id)`                               |
+| Dictionary cites                                   | `[ui_lexicon_text.definition_html](../../Reader/Database/ui-{iso}.md#ui_lexicon_text)` (`ref` → verse chip)                      |
+| Numbering rules                                    | `[versification_mappings](../../Reader/Database/core.md#versification_mappings)`                                                 |

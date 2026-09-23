@@ -9,7 +9,7 @@ Videos: Youtube, Rutube
 ## Image `i`
 
 Format: `i{Loading}{Cache}{Backend}{Width}{File}`
-Example: `ipd800firstCentury`: Backend=default,File=firstCentury,Width=800,Loading=preload,Cache=default; `idfirstCentury`, Loading=Default
+Example: `ipd800firstCentury`: Loading=preload,Cache=default,Backend=default,File=firstCentury,Width=800; `idfirstCentury`, Loading=Default
 
 - Loading: ``=lasy (load when visible), `p`=preload (load immidiatly)
 - Cache: ``=simple (default), `d`=disk (store on disk)

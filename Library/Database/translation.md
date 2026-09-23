@@ -1,2 +1,3 @@
 | feature | original file |
-| Youtube Video:id=xyz123 |  |
+| Video:id=xyz123 |  |
+|  | |

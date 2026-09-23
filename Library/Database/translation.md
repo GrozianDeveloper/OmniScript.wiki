@@ -11,7 +11,7 @@ Videos: Youtube, Rutube
 iMAPfirstCentury:800pd
 
 | Backend | ``=imagekit.io |
-domain=MAP
+| Domain | |
 file=firstCentury
 width=800
 loading=preload

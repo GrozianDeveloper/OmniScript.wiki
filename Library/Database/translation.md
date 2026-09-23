@@ -43,7 +43,8 @@ Example: `s`: Style=body
 ## Strong's Concordance `G` / `H`
 
 Format: `{Language}{Number}`
-Example: 
+Example: `G1NHV`
 
-Language: `G` `H`
-Number (if Integer less then 1000): Integer
+- Language: `G` `H`
+- Number (no `0` before number): Integer
+...

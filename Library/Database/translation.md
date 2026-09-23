@@ -22,7 +22,7 @@ Example: `ipd800firstCentury`: Loading=preload,Cache=Disk,Backend=default,Width=
 Format: `v{Provider}:{ID}`
 Example: `v:xyz123` : Provider=Youtube,ID=xyz123
 
-Provider (always UPPERCASED): ``=Youtube
+Provider: ``=Youtube `r`=RuTube
 ID: String
 
 ## Verse ``

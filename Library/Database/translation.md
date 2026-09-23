@@ -10,8 +10,8 @@ Videos: Youtube, Rutube
 
 iMAPfirstCentury:800pd
 
-| Backend | ``=imagekit.io |
-| Domain | |
+| Backend | ``=imagekit.io | |
+| Domain | | Not implemented yet |
 file=firstCentury
 width=800
 loading=preload

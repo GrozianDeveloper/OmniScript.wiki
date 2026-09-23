@@ -36,7 +36,7 @@ A missing verse line means this edition has no sentence there.
 
 
 
-### Strong `G` / `H` — `d_strong` only, no leading zeros
+### Strong `G` / `H`
 
 Write the disambiguated number on a word when this edition is aligned to a sense.
 
@@ -106,6 +106,8 @@ Example: `s` — body. `sTi` — title, italic
 | Style | optional: `i` italic, `_` underline, `m` monospaced                                                                              |
 
 
+
+
 ## Not in this file
 
 Already in the database, once:
@@ -120,3 +122,5 @@ Already in the database, once:
 | Name occurrences                                   | `[proper_noun_references.verse_id](../../Reader/Database/core.md#proper_noun_references-verse_id)`                               |
 | Dictionary cites                                   | `[ui_lexicon_text.definition_html](../../Reader/Database/ui-{iso}.md#ui_lexicon_text)` (`ref` → verse chip)                      |
 | Numbering rules                                    | `[versification_mappings](../../Reader/Database/core.md#versification_mappings)`                                                 |
+
+

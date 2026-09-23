@@ -47,11 +47,11 @@ Examples: `G1`, `G26`, `G2264H`, `H7225G`
 | Piece    | Rule                                                                                           |
 | -------- | ---------------------------------------------------------------------------------------------- |
 | Language | `G` Greek, `H` Hebrew                                                                          |
-| Number   | Integer, no `0` before it. `G1`, never `G0001`                                                 |
+| Number   | Integer, no `0` before it. `G1`, never `G00001`                                                |
 | Letter   | STEP sense/person split when there is one (`H` in `G2264H`). Omit when the source has no split |
 
 
-`G0001` and `G1` are the same number. STEP pads to 4 digits so the column lines up. That padding is not data. Dropping it saves 1–3 bytes on every tagged word under 1000, and nothing on 4-digit numbers. Extended numbers (`G10005`) are already unpadded. The lexicon stores the same spelling, so the token equals `[lexicon_entries.d_strong](../../Reader/Database/core.md#lexicon_entries-d_strong)` with no rewrite at read time.
+`G00001` and `G1` are the same number. STEP pads to 5 digits so the column lines up. That padding is not data. Dropping it saves 1–3 bytes on every tagged word under 1000, and nothing on 4-digit numbers. Extended numbers (`G10005`) are already unpadded. The lexicon stores the same spelling, so the token equals `[lexicon_entries.d_strong](../../Reader/Database/core.md#lexicon_entries-d_strong)` with no rewrite at read time.
 
 
 | System     | In this file? | Why                                                                                                                                                                                                         |

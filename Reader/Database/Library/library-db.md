@@ -30,6 +30,99 @@ Source rows: [STEP datasets](../../Library/STEP-datasets.md). Credit "STEP Bible
 
 
 
+## Feature recipes
+
+Plain step first. Column names under it.
+
+### Open a chapter
+
+1. Reader picks a book and chapter.
+2. Load verse rows for that chapter from core.
+3. Load the sentence text from the open translation file, matched by verse id.
+4. If they turned on interlinear, load original words for those verse ids, then glosses from the UI file.
+
+Columns: `books.id` → `verses.book_id` + `verses.chapter` → `tr.verses.verse_id` + `tr.verses.text`. Interlinear adds `original_words.verse_id`, `word_index`, `surface_text`, then `ui.word_glosses.gloss`.
+
+### Switch Bible edition
+
+1. Detach the current `tr-` file.
+2. Attach the new one.
+3. Read the same verse ids. Book and chapter position stay put.
+
+Columns: `tr.meta.code`, `tr.meta.language`, `tr.meta.method_scale` (picker dot), `tr.meta.short_description` (line under the name), `tr.verses.text`.
+
+### Switch interface language
+
+1. Detach `ui-en` (or whichever is open).
+2. Attach `ui-uk` (or the chosen language).
+3. Core words and the Bible edition stay. Book names, glosses, lexicon paragraphs, grammar sentences, and people descriptions change.
+
+Columns: `ui.book_names.name`, `ui.word_glosses.gloss`, `ui.lexicon_text`, `ui.morph_text`, `ui.proper_noun_text`, `ui.name_text`.
+
+### Tap a word
+
+1. Find the original word by verse id + position in the verse.
+2. Load its pieces (Hebrew often has prefix + root + suffix; Greek is usually one piece).
+3. For each piece, load the dictionary row and the grammar code from core.
+4. Load the gloss, definition, and plain-language grammar from the UI file.
+5. If the dictionary number is also a person or place, offer the name screen.
+
+Columns in order: `original_words.verse_id`, `original_words.word_index` → `original_word_morphemes.morpheme_index`, `lexicon_entry_id`, `morph_code_id` → `lexicon_entries.headword`, `transliteration`, `d_strong` → `morph_codes.code` + slots → `ui.lexicon_text.gloss`, `definition_html` → `ui.morph_text.plain_gloss` (simple) or `plain_label` (advanced).
+
+### Words added for readability, and edition differences
+
+1. Interlinear row already has the original word.
+2. Italic or underline when translators supplied a word with no Hebrew/Greek token.
+3. A separate toggle fades words missing from the edition the reader is comparing (Greek NT only).
+
+Columns: `original_words.added_for_readability`, `original_words.editions_bitmask`.
+
+### Search the open Bible
+
+1. Search the full-text index inside the open `tr-` file.
+2. Show hits as verse text, jump with the verse id back to core for book and chapter.
+
+Columns: `tr.verses.text` (FTS), `tr.verses.verse_id`, then `verses.book_id`, `chapter`, `verse`.
+
+### Search by original meaning
+
+1. Search lexicon gloss and definition in the UI language.
+2. Collect dictionary ids.
+3. In core, find every morpheme with those ids, then the word, then the verse.
+4. Display the verse from the open translation, and mark the original word.
+
+Columns: `ui.lexicon_text.gloss`, `definition_html` → `original_word_morphemes.lexicon_entry_id` → `original_words.verse_id` → `tr.verses.text`.
+
+This finds ἀγάπη whether the open Bible says "love", "charity", or "любовь".
+
+### Bible shortcut
+
+1. Parse a reference (`Jhn 3:16`, `1Co 13`, `Gen.1.1`).
+2. Map the book token to [`books.abbreviation`](./core.md#books-abbreviation) (STEP code) or [`ui_book_names.abbreviation`](./ui-{iso}.md#ui_book_names-abbreviation) when the label is translated.
+3. Build `verse_id` and open that row.
+
+Columns: [`abbreviation`](./core.md#books-abbreviation) → [`id`](./core.md#books-id) → [`verses.id`](./core.md#verses-id).
+
+### Compare two editions when verse numbers differ
+
+1. Both columns share the standard verse id.
+2. Look up rows whose standard verse is this id and whose `source_type` matches the other edition's tradition.
+3. `keep` — same number. `renumber` — show the other number as a badge. `merge` or `concatenation` — one column spans several verse rows.
+4. Run `tests` only when that cell is filled.
+
+Columns: `tr.meta.versification_tradition` → `versification_mappings.source_type`, `standard_verse_id`, `source_verse_id`, `action`, `tests` → `ui.versification_text` for the footnote sentence.
+
+### Name and family
+
+1. From the tapped word's `d_strong` / `u_strong`, find the person.
+2. Confirm with the verse id, so three different Herods stay three people.
+3. Show the short line, then longer writeups, from the UI file.
+4. Family map walks `proper_noun_relations` up and down. Filter by book uses `proper_noun_references` → `verses`.
+
+Columns: `lexicon_entries.u_strong` → `proper_nouns.u_strong` → `proper_noun_names` → `proper_noun_references.verse_id` → `ui.proper_noun_text.briefest` … `article` → `proper_noun_relations.relation_type`.
+
+---
+
 ## Rules that keep the files small
 
 1. Strong numbers and grammar codes are stored once and referenced by integer.
@@ -40,8 +133,6 @@ Source rows: [STEP datasets](../../Library/STEP-datasets.md). Credit "STEP Bible
 6. Content files open `query_only`. A rebuild replaces the file.
 
 ---
-
-
 
 ## Diagram
 
@@ -227,8 +318,6 @@ erDiagram
     }
 ```
 
-
-
 Nodes. Core tables are in [core.md](./core.md). Edition tables are in [tr-{code}.md](./tr-{code}.md). Interface-language tables are in [ui-{iso}.md](./ui-{iso}.md).
 
 - [books](./core.md#books) — `books` in `core.sqlite`. Shelf order and the STEP abbreviation for every writing. [id](./core.md#books-id) [abbreviation](./core.md#books-abbreviation) [section](./core.md#books-section) [original_corpus](./core.md#books-original_corpus) [chapter_count](./core.md#books-chapter_count)
@@ -253,129 +342,119 @@ Nodes. Core tables are in [core.md](./core.md). Edition tables are in [tr-{code}
 - [ui_name_text](./ui-{iso}.md#ui_name_text) — `name_text` (node `ui_name_text`) in `ui-{iso}.sqlite`. The name as readers of this language know it, for one spelling. [proper_noun_name_id](./ui-{iso}.md#ui_name_text-proper_noun_name_id) [translated_name](./ui-{iso}.md#ui_name_text-translated_name)
 - [ui_versification_text](./ui-{iso}.md#ui_versification_text) — `versification_text` (node `ui_versification_text`) in `ui-{iso}.sqlite`. Footnote text for one numbering rule. Numbers stay the same. The words follow this language. [mapping_id](./ui-{iso}.md#ui_versification_text-mapping_id) [reversification_note](./ui-{iso}.md#ui_versification_text-reversification_note) [versification_note](./ui-{iso}.md#ui_versification_text-versification_note) [ancient_versions](./ui-{iso}.md#ui_versification_text-ancient_versions)
 
-
-
 ---
-
-
 
 ## Indexes
 
-
-| Where                   | Index                                                         | Why                             |
-| ----------------------- | ------------------------------------------------------------- | ------------------------------- |
-| verses                  | `(book_id, chapter, verse, subverse)` unique                  | open a chapter, shortcuts       |
-| original_words          | `(verse_id, word_index)` unique                               | interlinear                     |
-| original_word_morphemes | `(word_id, morpheme_index)` unique                            | popover                         |
-| original_word_morphemes | `(lexicon_entry_id)`                                          | meaning search                  |
-| lexicon_entries         | `(d_strong)` unique, `(e_strong)`, `(u_strong)`               | lexicon and names               |
-| morph_codes             | `(language, code)` unique                                     | import                          |
-| proper_noun_names       | `(d_strong)`                                                  | tap a name                      |
-| proper_noun_references  | `(proper_noun_name_id, verse_id, occurrence)` unique          | verse lists                     |
-| proper_noun_relations   | `(proper_noun_id, relation_type)`, `(related_proper_noun_id)` | family map both ways            |
-| versification_mappings  | `(source_type, standard_verse_id)`                            | comparison                      |
-| tr_verses               | FTS5 on `text`                                                | search this edition             |
-| ui_lexicon_text         | FTS5 on `gloss`, plain `definition_html`                      | meaning search in this language |
-
-
+| Where | Index | Why |
+| --- | --- | --- |
+| verses | `(book_id, chapter, verse, subverse)` unique | open a chapter, shortcuts |
+| original_words | `(verse_id, word_index)` unique | interlinear |
+| original_word_morphemes | `(word_id, morpheme_index)` unique | popover |
+| original_word_morphemes | `(lexicon_entry_id)` | meaning search |
+| lexicon_entries | `(d_strong)` unique, `(e_strong)`, `(u_strong)` | lexicon and names |
+| morph_codes | `(language, code)` unique | import |
+| proper_noun_names | `(d_strong)` | tap a name |
+| proper_noun_references | `(proper_noun_name_id, verse_id, occurrence)` unique | verse lists |
+| proper_noun_relations | `(proper_noun_id, relation_type)`, `(related_proper_noun_id)` | family map both ways |
+| versification_mappings | `(source_type, standard_verse_id)` | comparison |
+| tr_verses | FTS5 on `text` | search this edition |
+| ui_lexicon_text | FTS5 on `gloss`, plain `definition_html` | meaning search in this language |
 
 
 ## Book ID
 
-
-| ID  | Abbreviation | Name                 | section | original_corpus |
-| --- | ------------ | -------------------- | ------- | --------------- |
-| 1   | Gen          | Genesis              | 0       | 0               |
-| 2   | Exo          | Exodus               | 0       | 0               |
-| 3   | Lev          | Leviticus            | 0       | 0               |
-| 4   | Num          | Numbers              | 0       | 0               |
-| 5   | Deu          | Deuteronomy          | 0       | 0               |
-| 6   | Jos          | Joshua               | 0       | 0               |
-| 7   | Jdg          | Judges               | 0       | 0               |
-| 8   | Rut          | Ruth                 | 0       | 0               |
-| 9   | 1Sa          | 1 Samuel             | 0       | 0               |
-| 10  | 2Sa          | 2 Samuel             | 0       | 0               |
-| 11  | 1Ki          | 1 Kings              | 0       | 0               |
-| 12  | 2Ki          | 2 Kings              | 0       | 0               |
-| 13  | 1Ch          | 1 Chronicles         | 0       | 0               |
-| 14  | 2Ch          | 2 Chronicles         | 0       | 0               |
-| 15  | Ezr          | Ezra                 | 0       | 0               |
-| 16  | Neh          | Nehemiah             | 0       | 0               |
-| 17  | Est          | Esther               | 0       | 0               |
-| 18  | Job          | Job                  | 0       | 0               |
-| 19  | Psa          | Psalms               | 0       | 0               |
-| 20  | Pro          | Proverbs             | 0       | 0               |
-| 21  | Ecc          | Ecclesiastes         | 0       | 0               |
-| 22  | Sng          | Song of Songs        | 0       | 0               |
-| 23  | Isa          | Isaiah               | 0       | 0               |
-| 24  | Jer          | Jeremiah             | 0       | 0               |
-| 25  | Lam          | Lamentations         | 0       | 0               |
-| 26  | Ezk          | Ezekiel              | 0       | 0               |
-| 27  | Dan          | Daniel               | 0       | 0               |
-| 28  | Hos          | Hosea                | 0       | 0               |
-| 29  | Jol          | Joel                 | 0       | 0               |
-| 30  | Amo          | Amos                 | 0       | 0               |
-| 31  | Oba          | Obadiah              | 0       | 0               |
-| 32  | Jon          | Jonah                | 0       | 0               |
-| 33  | Mic          | Micah                | 0       | 0               |
-| 34  | Nam          | Nahum                | 0       | 0               |
-| 35  | Hab          | Habakkuk             | 0       | 0               |
-| 36  | Zep          | Zephaniah            | 0       | 0               |
-| 37  | Hag          | Haggai               | 0       | 0               |
-| 38  | Zec          | Zechariah            | 0       | 0               |
-| 39  | Mal          | Malachi              | 0       | 0               |
-| 40  | Tob          | Tobit                | 1       | 2               |
-| 41  | Jdt          | Judith               | 1       | 2               |
-| 42  | EsG          | Esther (Greek)       | 1       | 2               |
-| 43  | Wis          | Wisdom of Solomon    | 1       | 2               |
-| 44  | Sir          | Sirach               | 1       | 2               |
-| 45  | Bar          | Baruch               | 1       | 2               |
-| 46  | LJe          | Letter of Jeremiah   | 1       | 2               |
-| 47  | S3Y          | Song of the Three    | 1       | 2               |
-| 48  | Sus          | Susanna              | 1       | 2               |
-| 49  | Bel          | Bel and the Dragon   | 1       | 2               |
-| 50  | 1Ma          | 1 Maccabees          | 1       | 2               |
-| 51  | 2Ma          | 2 Maccabees          | 1       | 2               |
-| 52  | 3Ma          | 3 Maccabees          | 1       | 2               |
-| 53  | 4Ma          | 4 Maccabees          | 1       | 2               |
-| 54  | 1Es          | 1 Esdras             | 1       | 2               |
-| 55  | 2Es          | 2 Esdras             | 1       | 2               |
-| 56  | Man          | Prayer of Manasseh   | 1       | 2               |
-| 57  | Ps2          | Psalm 151            | 1       | 2               |
-| 58  | Oda          | Odes                 | 1       | 2               |
-| 59  | PsS          | Psalms of Solomon    | 1       | 2               |
-| 60  | JsA          | Joshua (alternate)   | 2       | 2               |
-| 61  | JdB          | Judges (alternate)   | 2       | 2               |
-| 62  | TbS          | Tobit (Sinaiticus)   | 2       | 2               |
-| 63  | SsT          | Susanna (Theodotion) | 2       | 2               |
-| 64  | DnT          | Daniel (Theodotion)  | 2       | 2               |
-| 65  | BlT          | Bel (Theodotion)     | 2       | 2               |
-| 66  | Mat          | Matthew              | 3       | 1               |
-| 67  | Mrk          | Mark                 | 3       | 1               |
-| 68  | Luk          | Luke                 | 3       | 1               |
-| 69  | Jhn          | John                 | 3       | 1               |
-| 70  | Act          | Acts                 | 3       | 1               |
-| 71  | Rom          | Romans               | 3       | 1               |
-| 72  | 1Co          | 1 Corinthians        | 3       | 1               |
-| 73  | 2Co          | 2 Corinthians        | 3       | 1               |
-| 74  | Gal          | Galatians            | 3       | 1               |
-| 75  | Eph          | Ephesians            | 3       | 1               |
-| 76  | Php          | Philippians          | 3       | 1               |
-| 77  | Col          | Colossians           | 3       | 1               |
-| 78  | 1Th          | 1 Thessalonians      | 3       | 1               |
-| 79  | 2Th          | 2 Thessalonians      | 3       | 1               |
-| 80  | 1Ti          | 1 Timothy            | 3       | 1               |
-| 81  | 2Ti          | 2 Timothy            | 3       | 1               |
-| 82  | Tit          | Titus                | 3       | 1               |
-| 83  | Phm          | Philemon             | 3       | 1               |
-| 84  | Heb          | Hebrews              | 3       | 1               |
-| 85  | Jas          | James                | 3       | 1               |
-| 86  | 1Pe          | 1 Peter              | 3       | 1               |
-| 87  | 2Pe          | 2 Peter              | 3       | 1               |
-| 88  | 1Jn          | 1 John               | 3       | 1               |
-| 89  | 2Jn          | 2 John               | 3       | 1               |
-| 90  | 3Jn          | 3 John               | 3       | 1               |
-| 91  | Jud          | Jude                 | 3       | 1               |
-| 92  | Rev          | Revelation           | 3       | 1               |
-
-
+| ID | Abbreviation | Name | section | original_corpus |
+| --- | --- | --- | --- | --- |
+| 1 | Gen | Genesis | 0 | 0 |
+| 2 | Exo | Exodus | 0 | 0 |
+| 3 | Lev | Leviticus | 0 | 0 |
+| 4 | Num | Numbers | 0 | 0 |
+| 5 | Deu | Deuteronomy | 0 | 0 |
+| 6 | Jos | Joshua | 0 | 0 |
+| 7 | Jdg | Judges | 0 | 0 |
+| 8 | Rut | Ruth | 0 | 0 |
+| 9 | 1Sa | 1 Samuel | 0 | 0 |
+| 10 | 2Sa | 2 Samuel | 0 | 0 |
+| 11 | 1Ki | 1 Kings | 0 | 0 |
+| 12 | 2Ki | 2 Kings | 0 | 0 |
+| 13 | 1Ch | 1 Chronicles | 0 | 0 |
+| 14 | 2Ch | 2 Chronicles | 0 | 0 |
+| 15 | Ezr | Ezra | 0 | 0 |
+| 16 | Neh | Nehemiah | 0 | 0 |
+| 17 | Est | Esther | 0 | 0 |
+| 18 | Job | Job | 0 | 0 |
+| 19 | Psa | Psalms | 0 | 0 |
+| 20 | Pro | Proverbs | 0 | 0 |
+| 21 | Ecc | Ecclesiastes | 0 | 0 |
+| 22 | Sng | Song of Songs | 0 | 0 |
+| 23 | Isa | Isaiah | 0 | 0 |
+| 24 | Jer | Jeremiah | 0 | 0 |
+| 25 | Lam | Lamentations | 0 | 0 |
+| 26 | Ezk | Ezekiel | 0 | 0 |
+| 27 | Dan | Daniel | 0 | 0 |
+| 28 | Hos | Hosea | 0 | 0 |
+| 29 | Jol | Joel | 0 | 0 |
+| 30 | Amo | Amos | 0 | 0 |
+| 31 | Oba | Obadiah | 0 | 0 |
+| 32 | Jon | Jonah | 0 | 0 |
+| 33 | Mic | Micah | 0 | 0 |
+| 34 | Nam | Nahum | 0 | 0 |
+| 35 | Hab | Habakkuk | 0 | 0 |
+| 36 | Zep | Zephaniah | 0 | 0 |
+| 37 | Hag | Haggai | 0 | 0 |
+| 38 | Zec | Zechariah | 0 | 0 |
+| 39 | Mal | Malachi | 0 | 0 |
+| 40 | Tob | Tobit | 1 | 2 |
+| 41 | Jdt | Judith | 1 | 2 |
+| 42 | EsG | Esther (Greek) | 1 | 2 |
+| 43 | Wis | Wisdom of Solomon | 1 | 2 |
+| 44 | Sir | Sirach | 1 | 2 |
+| 45 | Bar | Baruch | 1 | 2 |
+| 46 | LJe | Letter of Jeremiah | 1 | 2 |
+| 47 | S3Y | Song of the Three | 1 | 2 |
+| 48 | Sus | Susanna | 1 | 2 |
+| 49 | Bel | Bel and the Dragon | 1 | 2 |
+| 50 | 1Ma | 1 Maccabees | 1 | 2 |
+| 51 | 2Ma | 2 Maccabees | 1 | 2 |
+| 52 | 3Ma | 3 Maccabees | 1 | 2 |
+| 53 | 4Ma | 4 Maccabees | 1 | 2 |
+| 54 | 1Es | 1 Esdras | 1 | 2 |
+| 55 | 2Es | 2 Esdras | 1 | 2 |
+| 56 | Man | Prayer of Manasseh | 1 | 2 |
+| 57 | Ps2 | Psalm 151 | 1 | 2 |
+| 58 | Oda | Odes | 1 | 2 |
+| 59 | PsS | Psalms of Solomon | 1 | 2 |
+| 60 | JsA | Joshua (alternate) | 2 | 2 |
+| 61 | JdB | Judges (alternate) | 2 | 2 |
+| 62 | TbS | Tobit (Sinaiticus) | 2 | 2 |
+| 63 | SsT | Susanna (Theodotion) | 2 | 2 |
+| 64 | DnT | Daniel (Theodotion) | 2 | 2 |
+| 65 | BlT | Bel (Theodotion) | 2 | 2 |
+| 66 | Mat | Matthew | 3 | 1 |
+| 67 | Mrk | Mark | 3 | 1 |
+| 68 | Luk | Luke | 3 | 1 |
+| 69 | Jhn | John | 3 | 1 |
+| 70 | Act | Acts | 3 | 1 |
+| 71 | Rom | Romans | 3 | 1 |
+| 72 | 1Co | 1 Corinthians | 3 | 1 |
+| 73 | 2Co | 2 Corinthians | 3 | 1 |
+| 74 | Gal | Galatians | 3 | 1 |
+| 75 | Eph | Ephesians | 3 | 1 |
+| 76 | Php | Philippians | 3 | 1 |
+| 77 | Col | Colossians | 3 | 1 |
+| 78 | 1Th | 1 Thessalonians | 3 | 1 |
+| 79 | 2Th | 2 Thessalonians | 3 | 1 |
+| 80 | 1Ti | 1 Timothy | 3 | 1 |
+| 81 | 2Ti | 2 Timothy | 3 | 1 |
+| 82 | Tit | Titus | 3 | 1 |
+| 83 | Phm | Philemon | 3 | 1 |
+| 84 | Heb | Hebrews | 3 | 1 |
+| 85 | Jas | James | 3 | 1 |
+| 86 | 1Pe | 1 Peter | 3 | 1 |
+| 87 | 2Pe | 2 Peter | 3 | 1 |
+| 88 | 1Jn | 1 John | 3 | 1 |
+| 89 | 2Jn | 2 John | 3 | 1 |
+| 90 | 3Jn | 3 John | 3 | 1 |
+| 91 | Jud | Jude | 3 | 1 |
+| 92 | Rev | Revelation | 3 | 1 |

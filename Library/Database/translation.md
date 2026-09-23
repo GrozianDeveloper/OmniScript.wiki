@@ -12,10 +12,9 @@ provider=Youtube, id=xyz123
 
 ## Verse
 
+number 
+
 ## Style
 
-
-| Video:  |  |
-| Image:  |  |
 | Verse: number=1 | 1 |
 | Style: Text Style =  | |

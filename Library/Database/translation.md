@@ -45,5 +45,5 @@ Example: `s`: Style=body
 Format: `{Language}{Number}`
 Example: `G1`
 
-Language=G,H
-Number= Integer
+Language: `G` `H`
+Number: Integer

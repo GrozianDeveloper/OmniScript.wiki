@@ -22,3 +22,8 @@ id=xyz123
 number=1
 
 ## Text Style
+
+## Strong's Concordance
+
+Type=G,H
+Number=integer; 

@@ -6,7 +6,7 @@ Videos: Youtube, Rutube
 
 | Attribute Name | Possible value | Notes |
 
-## Image = i
+## Image `i`
 
 iMAPfirstCentury:800pd
 
@@ -17,7 +17,7 @@ width=800
 loading=preload
 cache=store on disk
 
-## Video
+## Video `v`
 
 provider=Youtube
 id=xyz123

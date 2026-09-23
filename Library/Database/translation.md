@@ -27,6 +27,9 @@ ID: String
 
 ## Verse ``
 
+Format: 
+Example:
+
 number=1
 
 ## Text Style `s`

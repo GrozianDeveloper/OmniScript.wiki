@@ -12,7 +12,7 @@ Format: `i{Loading}{Cache}{Backend}{Width}{File}`
 Example: `ipd800firstCentury`: Loading=preload,Cache=default,Backend=default,Width=800,File=firstCentury; `idfirstCentury`, Loading=Default
 
 - Loading: ``=lasy (load when visible), `p`=preload (load immidiatly)
-- Cache: ``=simple (default), `d`=disk (store on disk)
+- Cache: ``=ram (default), `d`=disk (store on disk)
 - Backend (always Uppercased; cant end with Integer): ` `=magekit.io (default)
 - Width: Integer=custom width, ``=layout fit, 0=width equal to Image.width
 - File(cant start with Integer): String

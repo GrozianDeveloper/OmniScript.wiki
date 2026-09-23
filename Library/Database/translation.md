@@ -38,7 +38,7 @@ Format: `s{Font}{Style}`
 Example: `s`: Style=body
 
 - Font: ``=body (default), `T`=title, `H`=header, `S`=subheader, `C`=caption, `F`=footnote
-- Style: `i`=italic, `_`=underline, `m`=monospaced, 
+- Style (Optional): `i`=italic, `_`=underline, `m`=monospaced, 
 
 ## Strong's Concordance `G` / `H`
 

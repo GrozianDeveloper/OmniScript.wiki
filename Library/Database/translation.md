@@ -14,7 +14,7 @@ Backend: ``=magekit.io (default)
 File: String
 Width: Integer
 Loading: ``=Lasy, `p`=Preload (load immidiatly)
-Cache: ``=simple (default), `d`=Disk (store on disk)
+Cache: ``=Simple (default), `d`=Disk (store on disk)
 
 ## Video `v`
 

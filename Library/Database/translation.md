@@ -1,8 +1,5 @@
 Translation original file
-Must be efficient as possible (to reduce)
-Image Hosting: imagekit.io
-Text files: GitHub
-Videos: Youtube, Rutube
+- Must be efficient as possible (to reduce space) with quick parsing
 
 # Translation Attribute
 

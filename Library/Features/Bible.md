@@ -94,6 +94,8 @@ Keyword search inside one edition is different: FTS on that file's `tr_verses.te
 
 `Jhn` is book 69, so John 3:16 is `690030160`. OT and NT codes are the first three letters, except `Jdg`, `Sng`, `Ezk`, `Jol`, `Nam`, `Mrk`, `Jhn`, `Php`, `Phm`, `Jas`, `1Jn`, `2Jn`, `3Jn`. Apocrypha and alternate manuscripts use their STEP codes (`EsG`, `LJe`, `JsA`).
 
+The address lives here, once. A [translation file](../Database/translation.md) does not repeat book codes or a cite list. Name hits are [proper_noun_references.verse_id](../../Reader/Database/core.md#proper_noun_references-verse_id). Dictionary cites are `ref` in [ui_lexicon_text.definition_html](../../Reader/Database/ui-{iso}.md#ui_lexicon_text).
+
 ---
 
 ## 8. Several editions
@@ -115,6 +117,43 @@ Attach a second `tr-` file. Same verse-row layout as §9. Interlinear glosses co
 5. Evaluate `tests` only when that cell is not empty.
 
 Columns scroll locked to `standard_verse_id`.
+
+How the rows are built and applied: [Versification engine](#versification-engine). Source: [TVTMS](../STEPData/Readme.md#6-tvtms--translators-versification-traditions-with-methodology-for-standardisation).
+
+---
+
+## Versification engine
+
+**Simple:** every edition is stored on the KJV/NRSV verse id. A tradition only changes which number is painted, and which source lines fold into that id.
+
+Source: [TVTMS](../STEPData/Readme.md#6-tvtms--translators-versification-traditions-with-methodology-for-standardisation). Rules sit in [versification_mappings](../../Reader/Database/core.md#versification_mappings). Footnote words sit in [ui_versification_text](../../Reader/Database/ui-{iso}.md#ui_versification_text). The edition only names its tradition: [tr_meta.versification_tradition](../../Reader/Database/tr-{code}.md#tr_meta-versification_tradition).
+
+**Pack** (backend, once per edition):
+
+1. Read `versification_tradition` from the [translation file](../Database/translation.md) header.
+2. `standard` — `Ref` is already KJV/NRSV. `verse_id` = `book_id * 10000000 + chapter * 10000 + verse * 10 + subverse`. Write [tr_verses](../../Reader/Database/tr-{code}.md#tr_verses) under that id. No mapping row.
+3. Any other value must equal a [source_type](../../Reader/Database/core.md#versification_mappings-source_type). Parse `Ref` into a source verse id with the same formula.
+4. Find the mapping row with that `source_type` and that [source_verse_id](../../Reader/Database/core.md#versification_mappings-source_verse_id). Store the sentence on [standard_verse_id](../../Reader/Database/core.md#versification_mappings-standard_verse_id).
+5. `keep` — one source line, one standard row. `renumber` — same, the badge shows the other number later. `merge` / `concatenation` — several source lines share one standard id, or one source line fills several standard ids. Follow [action](../../Reader/Database/core.md#versification_mappings-action).
+6. If [tests](../../Reader/Database/core.md#versification_mappings-tests) is empty, apply the row. If it is filled (`Gen.2:25=Exist & Gen.2:24=Last`), apply the row only when every clause matches this edition's chapter shape. `Exist` = that ref has a sentence. `Last` = that ref is the last verse of its chapter. `&` joins clauses. This is the minority of rows.
+
+**Read** (two columns on screen): [§9](#9-verse-numbers-that-differ). Empty mapping for a verse means the numbers already match. Do not scan TVTMS on the device.
+
+A tradition STEP does not list yet is new core rows (`versification_mappings` + `ui_versification_text`), then a core rebuild. It is not a field on the translation file alone.
+
+---
+
+## Add a translation
+
+**Simple:** a new Bible edition is a new file. Books, Hebrew, Greek, lexicon, names, and numbering rules stay in core.
+
+1. Write the [translation original file](../Database/translation.md): header plus one line per verse.
+2. Set `versification_tradition` to `standard` or to an existing `source_type`. Run [Versification engine](#versification-engine) so every sentence is keyed by standard `verse_id`.
+3. Write `tr-{code}.sqlite`: one [tr_meta](../../Reader/Database/tr-{code}.md#tr_meta) row, [tr_verses](../../Reader/Database/tr-{code}.md#tr_verses), and `verses_fts` on the plain sentence.
+4. Strong tags in the sentence are unpadded [d_strong](../../Reader/Database/core.md#lexicon_entries-d_strong). They are not a second lexicon. `e_strong` and `u_strong` are not written.
+5. Ship the file. The app installs it by [Add translation](../../Reader/Database/Managment.md#add-translation). Picker copy comes from `tr_meta`, not from core.
+
+Client install of a file that already exists is [Management](../../Reader/Database/Managment.md#add-translation). This section is the build.
 
 ---
 

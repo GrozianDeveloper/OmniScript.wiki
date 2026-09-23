@@ -46,4 +46,4 @@ Format: `{Language}{Number}`
 Example: 
 
 Language: `G` `H`
-Number (if ): Integer
+Number (if Integer less then 1000): Integer

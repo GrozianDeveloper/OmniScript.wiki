@@ -8,21 +8,20 @@ Videos: Youtube, Rutube
 
 ## Image `i`
 
-iMAPfirstCentury:800pd
+Format: `i firstCentury:800pd`
 
-Backend: ``=magekit.io (default)
+Backend: ` `=magekit.io (default)
 File: String
 Width: Integer
-Loading: ``=Lasy, `p`=Preload (load immidiatly)
+Loading: ``=Lasy (load when visible), `p`=Preload (load immidiatly)
 Cache: ``=Simple (default), `d`=Disk (store on disk)
 
 ## Video `v`
 
+Format: `v:{Provider}{ID}`; eg: `v:yxyz123`
+
 Provider: `y`=Youtube
 ID: String
-id=xyz123
-
-Example: 
 
 ## Verse `v`
 

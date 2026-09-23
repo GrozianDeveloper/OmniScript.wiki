@@ -9,7 +9,9 @@ All files are UTF-8, tab-separated (`.txt`). Two record shapes occur:
 - **Single-line records** — one row = one record, identical columns every row (TAGNT, TAHOT, TVTMS).
 - **Multi-line ("$") records** — a header line starting with a field, followed by tab-indented sub-record lines. Used by TIPNR. A line starting with `$` opens a new record; lines starting with `–` or a tab are sub-records of the header above them.
 
-This doc is the join-key reference for the on-device files in [library databases](../Reader/Database/library-db.md): [core](../Reader/Database/core.md), [tr-{code}](../Reader/Database/tr-{code}.md), [ui-{iso}](../Reader/Database/ui-{iso}.md). Book shelf numbers (`Gen` = 1 … `Rev` = 92) and the verse-id formula live in core. `books.abbreviation` is the STEP code (`Jhn`, `Psa`, `Ezk`).
+This doc is the join-key reference for the on-device files in [library databases](../../Reader/Database/library-db.md): [core](../../Reader/Database/core.md), [tr-{code}](../../Reader/Database/tr-{code}.md), [ui-{iso}](../../Reader/Database/ui-{iso}.md). The files themselves are in [STEPBible](../STEPBible/README.md). Script rules (column → table, Strong normalize, versification tests): [Import](Import.md).
+
+Book shelf numbers (`Gen` = 1 … `Rev` = 92) and the verse-id formula live in core. `books.abbreviation` is the STEP code (`Jhn`, `Psa`, `Ezk`).
 
 ### Where a source row lands
 
@@ -117,14 +119,28 @@ Same block pattern as TAGNT (`# ref` / `#_Translation` / `#_Word+Grammar` / `#_S
 | **dStrong** | Disambiguated — separate number per distinct person/place/sense (e.g. 3 different "Herod"s: `G2264G`, `G2264H`, `G2264I`) |
 | **uStrong** | Unified — one number per individual across all their name spellings |
 
-STEP writes these zero-padded to 4 digits (`G0001`, `G0026`). On device and in a [translation file](../Database/translation.md) the zeros are stripped (`G1`, `G26`). A translation tags **dStrong only**. eStrong is the lexicon group. uStrong is joined from [`lexicon_entries.u_strong`](../../Reader/Database/core.md#lexicon_entries-u_strong) to [`proper_nouns.u_strong`](../../Reader/Database/core.md#proper_nouns-u_strong), not copied into the sentence.
+**Stored form drops leading zeros. It does not pad.** Source spellings are not one width, so a padded column cannot round-trip them.
+
+| Source spelling | Where | Stored |
+| --- | --- | --- |
+| `G0001` | TBESG / TAGNT, 4-digit pad | `G1` |
+| `G0976` | same | `G976` |
+| `G2264H` | dStrong letter, already 4 digits | `G2264H` |
+| `H0122a` | eStrong, lowercase BDB letter `a`–`f` | `H122a` |
+| `H0122A` | dStrong, uppercase letter | `H122A` |
+| `H2148v` | dStrong after `A`–`Z` is used up (`v` `w` `x` `y` `z`) | `H2148v` |
+| `G20001` | this file's extra Greek block (5 digits, no pad) | `G20001` |
+| `<07225>` | TTESV Hebrew, 5-digit pad, no `H` | `H7225` |
+| `<0976>` | TTESV Greek, 4-digit pad, no `G` | `G976` |
+
+`G00001` is not a STEP spelling. Do not write it. Full case list and the normalize function: [Import](Import.md). A translation tags **dStrong only**. eStrong is the lexicon group. uStrong is joined from [`lexicon_entries.u_strong`](../../Reader/Database/core.md#lexicon_entries-u_strong) to [`proper_nouns.u_strong`](../../Reader/Database/core.md#proper_nouns-u_strong).
 
 ### Columns (word-entry rows)
 | # | Column | Example | Meaning |
 |---|---|---|---|
-| 1 | eStrong# | `G0026` | Base extended Strong's number |
-| 2 | Tag relation | `G0026 =` (or `G0157H = a Meaning of` `G0157G`) | Self-reference, or link to a parent dStrong when this row is a disambiguated sub-sense |
-| 3 | uStrong | `G0026` | Unified number |
+| 1 | eStrong# | `G0026`, `H0122a`, `G20001` | Base extended number. Hebrew may add lowercase `a`–`f`. No uppercase letter here |
+| 2 | Tag relation | `G0001G =`, `H0157H = a Meaning of`, `G0002 = the Greek of` | dStrong, then `=`, then an optional phrase. The phrase's target is column 3, not the phrase text |
+| 3 | uStrong | `G0026`, `H0175`, `H0157G`, `G0737 (G0575+G0737)` | One stored id. A parenthetical combination is not a second id. A trailing comma is noise |
 | 4 | Greek | `ἀγάπη` | Headword |
 | 5 | Transliteration | `agapē` | |
 | 6 | Grammar (brief code) | `G:N-F` | Language:Function-Gender (see TEGMC brief codes) |
@@ -211,14 +227,14 @@ Four AI-generated (Claude 3) description lengths ship per person/place: `@Briefe
 | 1 | SourceType | `Greek2`, `Eng-KJV+Hebrew` | Which tradition this row's `SourceRef` numbering follows |
 | 2 | SourceRef | `Gen.3:1!a` | Verse (and subverse, `!a`/`!b`) in that source tradition |
 | 3 | StandardRef | `Gen.2:25` | Corresponding reference in Standard (KJV/NRSV) versification |
-| 4 | Action | `Keep verse`, `Renumber verse`, `Merge verse`, `Concatenation` | What to do when re-versifying |
+| 4 | Action | `Keep verse`, `Renumber verse`, `Renumber verse*`, `Concatenation`, `MergedPrev verse`, `MergedNext verse`, `DividedPrev verse`, `IfEmpty verse`, `CopiedFrom verse`, `MovedFrom verse`, `Psalm title`, `Renumber title` | A trailing `*` means this tradition also changes verse order (Exo.20:13–15). There is no action named `Merge verse` |
 | 5 | NoteMarker | `Nec. (25)^` / `Opt.` / `Acd.` | Necessary / Optional / Academic footnote marker |
 | 6 | Reversification Note | `%As normal in this Bible...%` | Human-readable footnote template (`%...%` = variable text) |
 | 7 | Versification Note | `2:25b-3:1 %in most Bibles%` | Note for displaying alternate numbering inline |
 | 8 | Ancient Versions | `(Hebrew=2:25 • Latin=2:25 • Greek=2:25 / 3:1a)` | Same verse's number in each tradition, one string |
-| 9 | Tests | `Gen.2:25=Exist & Gen.2:24=Last` | Programmatic precondition — only apply this rule if the test holds (needed because some Bibles mix traditions per-book) |
+| 9 | Tests | `Gen.2:25=Exist & Gen.2:24=Last` | Apply the row only when every clause is true. Operators: `Exist`, `NotExist`, `Last`, `>` (more words), `<` (fewer words), `<Ref*2` (fewer than twice the words). `&` joins clauses. `Ref.1:30.2` is a subverse |
 
-**This is the only dataset with conditional logic** (`Tests` column) — the app needs a small rule evaluator, not just a lookup table, to fully resolve versification. For 95% of verses `SourceRef == StandardRef` and `Action == "Keep verse"`, so the fast path is a flat lookup; the `Tests` engine only runs for the flagged minority (~a few hundred verses).
+The expanded table (after `#DataStart(Expanded)`) is what the script reads. The condensed `$` section above it is the same facts for a person. Parse only the expanded rows. Rules: [Import](Import.md#tvtms).
 
 ---
 

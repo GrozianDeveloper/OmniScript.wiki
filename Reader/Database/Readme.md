@@ -5,7 +5,7 @@ Related documentation:
 - [Local Databases Managment](Managment.md): Life-cycle, install, manage translations
 - [Local Library Database](library-db.md): How localy Library stored
     - [Sample rows](library-db.swift): Library example
-    - [core.sqlite](core.md): books, verses, originals, lexicon, names. Types: [core.swift](Library/core.swift)
+    - [core.sqlite](core.md): books, verses, originals, lexicon, names. Types: [core.swift](core.swift)
     - [tr-{code}.sqlite](tr-{code}.md): one Bible edition. Types: [tr-{code}.swift](tr-{code}.swift)
 - Language: [ui-{iso}.sqlite](ui-{iso}.md): one interface language. Types: [ui-{iso}.swift](ui-{iso}.swift)
 - User Database [user-db.md](user-db.md): Main user's database - all related to the user

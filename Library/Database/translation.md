@@ -1,6 +1,6 @@
 # Translation Attribute
 
-| Attribute Name | Possible value |  |
+| Attribute Name | Possible value | Notes |
 
 ## Image
 

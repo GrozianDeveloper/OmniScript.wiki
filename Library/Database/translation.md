@@ -27,12 +27,14 @@ ID: String
 
 ## Verse ``
 
-Format: Number
+Format: `{Number}`
 Example: `1`: Number=1
 
 - Number=1
 
 ## Text Style `s`
+
+
 
 ## Strong's Concordance `G` / `H`
 

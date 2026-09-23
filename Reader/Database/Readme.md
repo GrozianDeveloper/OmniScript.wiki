@@ -1,7 +1,7 @@
 # Mobile databases (SQLite, on-device)
 
 Related documentation:
-- [Library Database](../../Library/Database/Readme.md): Library Backend Databases
+- [Library Database](/Library/Database/Readme.md): Library Backend Databases
 - [Local Databases Managment](Managment.md): Life-cycle, install, manage translations
 - [Local Library Database](library-db.md): How localy Library stored
     - [Sample rows](library-db.swift): Library example (how each files connect)

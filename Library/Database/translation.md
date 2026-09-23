@@ -1,4 +1,5 @@
 Translation original file
+Must be efficient as possible (to reduce)
 Image Hosting: imagekit.io
 Text files: GitHub
 Videos: Youtube, Rutube

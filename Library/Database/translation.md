@@ -1,4 +1,5 @@
-
+Image Hosting: imagekit.io
+Text fields
 
 # Translation Attribute
 

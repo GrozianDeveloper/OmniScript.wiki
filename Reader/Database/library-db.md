@@ -107,7 +107,7 @@ erDiagram
     LEXICON_ENTRIES {
         int id PK
         int language "0 hebrew, 1 greek"
-        text e_strong "G0026"
+        text e_strong "G26"
         text d_strong "G2264H"
         text u_strong "one person across spellings"
         int parent_id FK "other sense, else null"

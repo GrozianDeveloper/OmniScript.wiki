@@ -117,6 +117,8 @@ Same block pattern as TAGNT (`# ref` / `#_Translation` / `#_Word+Grammar` / `#_S
 | **dStrong** | Disambiguated — separate number per distinct person/place/sense (e.g. 3 different "Herod"s: `G2264G`, `G2264H`, `G2264I`) |
 | **uStrong** | Unified — one number per individual across all their name spellings |
 
+STEP writes these zero-padded to 4 digits (`G0001`, `G0026`). On device and in a [translation file](../Database/translation.md) the zeros are stripped (`G1`, `G26`). A translation tags **dStrong only**. eStrong is the lexicon group. uStrong is joined from [`lexicon_entries.u_strong`](../../Reader/Database/core.md#lexicon_entries-u_strong) to [`proper_nouns.u_strong`](../../Reader/Database/core.md#proper_nouns-u_strong), not copied into the sentence.
+
 ### Columns (word-entry rows)
 | # | Column | Example | Meaning |
 |---|---|---|---|

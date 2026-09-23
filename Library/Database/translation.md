@@ -20,7 +20,7 @@ Cache: ``=simple (default), `d`=disk (store on disk)
 ## Video `v`
 
 Format: `v:{Provider}{ID}`
-Example: `v:yxyz123` :
+Example: `v: xyz123` :
 
 Provider: ` `=Youtube
 ID: String

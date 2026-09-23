@@ -34,8 +34,8 @@ Example: `1`: Number=1
 
 ## Text Style `s`
 
-Format: `s{Number}`
-Example: `1`: Number=1
+Format: `s{Style}`
+Example: `sB`: Number=1
 
 ## Strong's Concordance `G` / `H`
 

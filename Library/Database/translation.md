@@ -46,4 +46,4 @@ Format: `{Language}{Number}`
 Example: `G1`
 
 Language=G,H
-Number=integer;
+Number= Integer

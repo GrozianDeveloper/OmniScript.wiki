@@ -25,7 +25,7 @@ Example: `v:xyz123`: Provider=Youtube,ID=xyz123
 - Provider: ``=Youtube, `r`=RuTube
 - ID: String
 
-## Verse ``
+## Verse `{Number}`
 
 Format: `{Number}`
 Example: `1`: Number=1

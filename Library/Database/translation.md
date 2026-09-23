@@ -78,13 +78,6 @@ Examples: `G1`, `G26`, `G2264H`, `H7225G`
 
 A classic Strong number with no letter is still written unpadded (`G26`). It matches the `d_strong` that has no suffix, or the `e_strong` group when the edition never split the sense. Do not invent a letter.
 
-### Cite `x`
-
-Format: `x{Ref}`
-Example: `xJhn.3.16`
-
-Optional. A note in this edition pointing at another verse. `Ref` uses the same shape as the verse line. Resolved with `[books.abbreviation](../../Reader/Database/core.md#books-abbreviation)` and the verse-id formula. Not a second copy of the canon.
-
 ### Image `i`
 
 Format: `i{Loading}{Cache}{Backend}{Width}{File}`

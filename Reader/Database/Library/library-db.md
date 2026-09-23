@@ -360,3 +360,101 @@ Nodes. Core tables are in [core.md](./core.md). Edition tables are in [tr-{code}
 | versification_mappings | `(source_type, standard_verse_id)` | comparison |
 | tr_verses | FTS5 on `text` | search this edition |
 | ui_lexicon_text | FTS5 on `gloss`, plain `definition_html` | meaning search in this language |
+
+
+## Book ID
+
+| ID | Abbreviation | Name | section | original_corpus |
+| --- | --- | --- | --- | --- |
+| 1 | Gen | Genesis | 0 | 0 |
+| 2 | Exo | Exodus | 0 | 0 |
+| 3 | Lev | Leviticus | 0 | 0 |
+| 4 | Num | Numbers | 0 | 0 |
+| 5 | Deu | Deuteronomy | 0 | 0 |
+| 6 | Jos | Joshua | 0 | 0 |
+| 7 | Jdg | Judges | 0 | 0 |
+| 8 | Rut | Ruth | 0 | 0 |
+| 9 | 1Sa | 1 Samuel | 0 | 0 |
+| 10 | 2Sa | 2 Samuel | 0 | 0 |
+| 11 | 1Ki | 1 Kings | 0 | 0 |
+| 12 | 2Ki | 2 Kings | 0 | 0 |
+| 13 | 1Ch | 1 Chronicles | 0 | 0 |
+| 14 | 2Ch | 2 Chronicles | 0 | 0 |
+| 15 | Ezr | Ezra | 0 | 0 |
+| 16 | Neh | Nehemiah | 0 | 0 |
+| 17 | Est | Esther | 0 | 0 |
+| 18 | Job | Job | 0 | 0 |
+| 19 | Psa | Psalms | 0 | 0 |
+| 20 | Pro | Proverbs | 0 | 0 |
+| 21 | Ecc | Ecclesiastes | 0 | 0 |
+| 22 | Sng | Song of Songs | 0 | 0 |
+| 23 | Isa | Isaiah | 0 | 0 |
+| 24 | Jer | Jeremiah | 0 | 0 |
+| 25 | Lam | Lamentations | 0 | 0 |
+| 26 | Ezk | Ezekiel | 0 | 0 |
+| 27 | Dan | Daniel | 0 | 0 |
+| 28 | Hos | Hosea | 0 | 0 |
+| 29 | Jol | Joel | 0 | 0 |
+| 30 | Amo | Amos | 0 | 0 |
+| 31 | Oba | Obadiah | 0 | 0 |
+| 32 | Jon | Jonah | 0 | 0 |
+| 33 | Mic | Micah | 0 | 0 |
+| 34 | Nam | Nahum | 0 | 0 |
+| 35 | Hab | Habakkuk | 0 | 0 |
+| 36 | Zep | Zephaniah | 0 | 0 |
+| 37 | Hag | Haggai | 0 | 0 |
+| 38 | Zec | Zechariah | 0 | 0 |
+| 39 | Mal | Malachi | 0 | 0 |
+| 40 | Tob | Tobit | 1 | 2 |
+| 41 | Jdt | Judith | 1 | 2 |
+| 42 | EsG | Esther (Greek) | 1 | 2 |
+| 43 | Wis | Wisdom of Solomon | 1 | 2 |
+| 44 | Sir | Sirach | 1 | 2 |
+| 45 | Bar | Baruch | 1 | 2 |
+| 46 | LJe | Letter of Jeremiah | 1 | 2 |
+| 47 | S3Y | Song of the Three | 1 | 2 |
+| 48 | Sus | Susanna | 1 | 2 |
+| 49 | Bel | Bel and the Dragon | 1 | 2 |
+| 50 | 1Ma | 1 Maccabees | 1 | 2 |
+| 51 | 2Ma | 2 Maccabees | 1 | 2 |
+| 52 | 3Ma | 3 Maccabees | 1 | 2 |
+| 53 | 4Ma | 4 Maccabees | 1 | 2 |
+| 54 | 1Es | 1 Esdras | 1 | 2 |
+| 55 | 2Es | 2 Esdras | 1 | 2 |
+| 56 | Man | Prayer of Manasseh | 1 | 2 |
+| 57 | Ps2 | Psalm 151 | 1 | 2 |
+| 58 | Oda | Odes | 1 | 2 |
+| 59 | PsS | Psalms of Solomon | 1 | 2 |
+| 60 | JsA | Joshua (alternate) | 2 | 2 |
+| 61 | JdB | Judges (alternate) | 2 | 2 |
+| 62 | TbS | Tobit (Sinaiticus) | 2 | 2 |
+| 63 | SsT | Susanna (Theodotion) | 2 | 2 |
+| 64 | DnT | Daniel (Theodotion) | 2 | 2 |
+| 65 | BlT | Bel (Theodotion) | 2 | 2 |
+| 66 | Mat | Matthew | 3 | 1 |
+| 67 | Mrk | Mark | 3 | 1 |
+| 68 | Luk | Luke | 3 | 1 |
+| 69 | Jhn | John | 3 | 1 |
+| 70 | Act | Acts | 3 | 1 |
+| 71 | Rom | Romans | 3 | 1 |
+| 72 | 1Co | 1 Corinthians | 3 | 1 |
+| 73 | 2Co | 2 Corinthians | 3 | 1 |
+| 74 | Gal | Galatians | 3 | 1 |
+| 75 | Eph | Ephesians | 3 | 1 |
+| 76 | Php | Philippians | 3 | 1 |
+| 77 | Col | Colossians | 3 | 1 |
+| 78 | 1Th | 1 Thessalonians | 3 | 1 |
+| 79 | 2Th | 2 Thessalonians | 3 | 1 |
+| 80 | 1Ti | 1 Timothy | 3 | 1 |
+| 81 | 2Ti | 2 Timothy | 3 | 1 |
+| 82 | Tit | Titus | 3 | 1 |
+| 83 | Phm | Philemon | 3 | 1 |
+| 84 | Heb | Hebrews | 3 | 1 |
+| 85 | Jas | James | 3 | 1 |
+| 86 | 1Pe | 1 Peter | 3 | 1 |
+| 87 | 2Pe | 2 Peter | 3 | 1 |
+| 88 | 1Jn | 1 John | 3 | 1 |
+| 89 | 2Jn | 2 John | 3 | 1 |
+| 90 | 3Jn | 3 John | 3 | 1 |
+| 91 | Jud | Jude | 3 | 1 |
+| 92 | Rev | Revelation | 3 | 1 |

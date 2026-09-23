@@ -8,4 +8,4 @@ Related documentation:
     - [core.sqlite](core.md): books, verses, originals, lexicon, names. Types: [core.swift](Library/core.swift)
     - [tr-{code}.sqlite](tr-{code}.md): one Bible edition. Types: [tr-{code}.swift](tr-{code}.swift)
 - [ui-{iso}.sqlite](ui-{iso}.md): one interface language. Types: [ui-{iso}.swift](ui-{iso}.swift)
-- User Database: [user-db.md](user-db.md): Main user's database - all related to the user
+- User Database ([user-db.md](user-db.md)): Main user's database - all related to the user

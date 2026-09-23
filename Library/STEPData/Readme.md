@@ -6,8 +6,8 @@ Source: [STEPBible/STEPBible-Data](https://github.com/STEPBible/STEPBible-Data) 
 
 All files are UTF-8, tab-separated (`.txt`). Two record shapes occur:
 
-- **Single-line records** — one row = one record, identical columns every row (TAGNT, TAHOT, TVTMS).
-- **Multi-line ("$") records** — a header line starting with a field, followed by tab-indented sub-record lines. Used by TIPNR. A line starting with `$` opens a new record; lines starting with `–` or a tab are sub-records of the header above them.
+- **Single-line records** — one row = one record. TAGNT and TAHOT detail rows. TVTMS rows after `#DataStart(Expanded)`.
+- **Multi-line ("$") records** — a header line, then tab-indented sub-records. TIPNR, and the TVTMS condensed section before `#DataStart(Expanded)`. The script reads the expanded TVTMS table, not the condensed one.
 
 This doc is the join-key reference for the on-device files in [library databases](../../Reader/Database/library-db.md): [core](../../Reader/Database/core.md), [tr-{code}](../../Reader/Database/tr-{code}.md), [ui-{iso}](../../Reader/Database/ui-{iso}.md). The files themselves are in [STEPBible](../STEPBible/README.md). Script rules (column → table, Strong normalize, versification tests): [Import](Import.md).
 

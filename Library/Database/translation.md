@@ -13,7 +13,7 @@ Example: `i firstCentury:800pd`: Backend=default,File=firstCentury,Width=800,Loa
 
 Backend: ` `=magekit.io (default)
 File: String
-Width: Integer
+Width: any Integer, 0
 Loading: ``=lasy (load when visible), `p`=preload (load immidiatly)
 Cache: ``=simple (default), `d`=disk (store on disk)
 

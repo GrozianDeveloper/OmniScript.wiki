@@ -9,7 +9,7 @@ Videos: Youtube, Rutube
 ## Image `i`
 
 Format: `i{Loading}{Cache}{Width}{Backend}{File}`
-Example: `ipd800firstCentury`: Backend=default,File=firstCentury,Width=800,Loading=preload,Cache=default; `i firstCentury:800d`: Loading=default
+Example: `ipd800firstCentury`: Backend=default,File=firstCentury,Width=800,Loading=preload,Cache=default; `idfirstCentury`: Loading=default
 
 - Backend: ` `=magekit.io (default)
 - File: String

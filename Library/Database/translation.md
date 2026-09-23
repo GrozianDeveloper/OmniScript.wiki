@@ -36,32 +36,45 @@ A missing verse line means this edition has no sentence there.
 
 
 
-### Strong `G` / `H`
+### Strong `G` / `H` — stored `d_strong` only
 
-Write the disambiguated number on a word when this edition is aligned to a sense.
+Write the disambiguated number on a word when this edition is aligned to a sense. The token equals [`lexicon_entries.d_strong`](../../Reader/Database/core.md#lexicon_entries-d_strong). Normalize rules: [Import](../STEPData/Import.md#strong).
 
-Format: `{Language}{Number}{Letter?}`
-Examples: `G1`, `G26`, `G2264H`, `H7225G`
+Grammar: `G` or `H`, then a decimal with no leading zero, then one letter or none.
 
+`[GH][1-9][0-9]{0,4}[A-Za-z]?`
 
-| Piece    | Rule                                                                                           |
-| -------- | ---------------------------------------------------------------------------------------------- |
-| Language | `G` Greek, `H` Hebrew                                                                          |
-| Number   | Integer, no `0` before it. `G1`, never `G00001`                                                |
-| Letter   | STEP sense/person split when there is one (`H` in `G2264H`). Omit when the source has no split |
+The letter keeps STEP's case. Uppercase and lowercase are different ids.
 
+| Write | Do not write | Case |
+| --- | --- | --- |
+| `G1G` | `G0001G`, `G00001`, `G1` | Alpha. The letter is required. `G1` is not this row |
+| `G1H` | `G0001H` | ah! Same digits as Alpha, other letter |
+| `G976` | `G0976`, `<0976>` | book. No letter in the source, so none here |
+| `G2264G` `G2264H` `G2264I` | `G2264` | three Herods. Greek person letters start at `G` |
+| `G2` | `G0002`, `H175` | Aaron in Greek. `H175` is his `u_strong`, not this tag |
+| `G20001` | `G020001` | extra Greek. Already five digits. Nothing to strip |
+| `H9003` | `H09003` | prefix ב. Four digits, no letter |
+| `H7225G` | `H7225`, `{H7225G}` | beginning. `H7225H` is the other sense (best) |
+| `H122A` | `H0122A`, `H122a` | dStrong. `H122a` is the eStrong (lowercase `a`–`f`) and is not written in this file |
+| `H1254A` | `H1254a` | to create. `H1254B` is to fatten, a different eStrong, not a child of this row |
+| `H157H` | `H0157H`, `H157G` | friend. `H157G` is the parent (`a Meaning of`), not the tag |
+| `H430G` | `H0430G`, `H3068G` | Elohim. `H3068G` is `u_strong` (a name of YHWH) |
+| `H2148v` | `H2148V` | letter after `Z`. `v` `w` `x` `y` `z` stay lowercase |
 
-`G00001` and `G1` are the same number. STEP pads to 5 digits so the column lines up. That padding is not data. Dropping it saves 1–3 bytes on every tagged word under 1000, and nothing on 4-digit numbers. Extended numbers (`G10005`) are already unpadded. The lexicon stores the same spelling, so the token equals `[lexicon_entries.d_strong](../../Reader/Database/core.md#lexicon_entries-d_strong)` with no rewrite at read time.
+| Piece | Rule |
+| --- | --- |
+| Language | `G` Greek, `H` Hebrew |
+| Number | Decimal, no `0` before it |
+| Letter | The source dStrong's one letter, same case. Omit only when the source has none |
 
+Zero-padding is not stored. STEP itself uses three different pads: lexicon/TAGNT/TAHOT are 4 digits (`G0001`), this file's extra Greek is already 5 (`G20001`), TTESV Hebrew tags are 5 digits and have no prefix (`07225`). One padded width cannot hold all three. `G00001` is not a STEP number.
 
-| System     | In this file? | Why                                                                                                                                                                                                         |
-| ---------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `d_strong` | Yes           | One sense, one person-spelling. Unique. Join key                                                                                                                                                            |
-| `e_strong` | No            | Shared by every sense of the headword. Three Herods collapse                                                                                                                                                |
-| `u_strong` | No            | One person across spellings. Derived: `[lexicon_entries.u_strong](../../Reader/Database/core.md#lexicon_entries-u_strong)` → `[proper_nouns.u_strong](../../Reader/Database/core.md#proper_nouns-u_strong)` |
-
-
-A classic Strong number with no letter is still written unpadded (`G26`). It matches the `d_strong` that has no suffix, or the `e_strong` group when the edition never split the sense. Do not invent a letter.
+| System | In this file? | Why |
+| --- | --- | --- |
+| `d_strong` | Yes | One sense, one person-spelling. Unique |
+| `e_strong` | No | Shared by every sense. Lowercase `a`–`f` lives only on eStrong |
+| `u_strong` | No | Joined from [`lexicon_entries.u_strong`](../../Reader/Database/core.md#lexicon_entries-u_strong) to [`proper_nouns.u_strong`](../../Reader/Database/core.md#proper_nouns-u_strong) |
 
 ### Image `i`
 

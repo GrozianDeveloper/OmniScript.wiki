@@ -135,7 +135,7 @@ Source: [TVTMS](../STEPData/Readme.md#6-tvtms--translators-versification-traditi
 3. Any other value must equal a [source_type](../../Reader/Database/core.md#versification_mappings-source_type). Parse `Ref` into a source verse id with the same formula.
 4. Find the mapping row with that `source_type` and that [source_verse_id](../../Reader/Database/core.md#versification_mappings-source_verse_id). Store the sentence on [standard_verse_id](../../Reader/Database/core.md#versification_mappings-standard_verse_id).
 5. `keep` — one source line, one standard row. `renumber` — same, the badge shows the other number later. `merge` / `concatenation` — several source lines share one standard id, or one source line fills several standard ids. Follow [action](../../Reader/Database/core.md#versification_mappings-action).
-6. If [tests](../../Reader/Database/core.md#versification_mappings-tests) is empty, apply the row. If it is filled (`Gen.2:25=Exist & Gen.2:24=Last`), apply the row only when every clause matches this edition's chapter shape. `Exist` = that ref has a sentence. `Last` = that ref is the last verse of its chapter. `&` joins clauses. This is the minority of rows.
+6. If [tests](../../Reader/Database/core.md#versification_mappings-tests) is empty, apply the row. If it is filled, every clause must hold. Operators and the action list: [Import](../STEPData/Import.md#tvtms). `Exist`, `NotExist`, `Last`, `>` (more words), `<` (fewer words). `&` joins clauses.
 
 **Read** (two columns on screen): [§9](#9-verse-numbers-that-differ). Empty mapping for a verse means the numbers already match. Do not scan TVTMS on the device.
 

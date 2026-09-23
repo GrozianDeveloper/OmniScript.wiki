@@ -21,4 +21,4 @@ SQLite table `verses`. This edition's sentence for one standard verse. A missing
 | Attribute | Description | Technical | Example | Use |
 | --- | --- | --- | --- | --- |
 | <a id="tr_verses-verse_id"></a>`verse_id` | The same verse number core uses. | INTEGER PRIMARY KEY → verses.id. | | Chapter text, search results, comparison. |
-| <a id="tr_verses-text"></a>`text` | The verse sentence plus compact markup from the [original file](../../Library/Database/translation.md). Strong tags are unpadded [`d_strong`](./core.md#lexicon_entries-d_strong) (`G1`, `G2264H`). | TEXT NOT NULL. FTS5 `verses_fts` indexes the sentence with markup removed. | | Reading screen and in-edition search. |
+| <a id="tr_verses-text"></a>`text` | The verse sentence plus compact markup from the [original file](../../Library/Database/translation.md). Strong tags are stored [`d_strong`](./core.md#lexicon_entries-d_strong) (`G1G`, `H2148v`, `G20001`). Not zero-padded. | TEXT NOT NULL. FTS5 `verses_fts` indexes the sentence with markup removed. | | Reading screen and in-edition search. |

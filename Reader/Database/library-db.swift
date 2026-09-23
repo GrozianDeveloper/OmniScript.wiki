@@ -16,13 +16,26 @@ enum LibraryExample {
     static let verb = MorphCode(id: 2, language: .hebrew, code: "Vqp3ms", function: "verb", tense_stem: "qal", voice: "active", mood_form: "perfect", person: "3", number: "sg", gender: "m")
     static let prefix = MorphCode(id: 3, language: .hebrew, code: "H:P", function: "prefix", tense_stem: "", voice: "", mood_form: "", person: "", number: "", gender: "")
 
-    static let inPrefix = LexiconEntry(id: 1, language: .hebrew, e_strong: "H9003", d_strong: "H9003", u_strong: "", parent_id: nil, headword: "בְּ", transliteration: "be", brief_morph_code_id: prefix.id)
-    static let beginning = LexiconEntry(id: 2, language: .hebrew, e_strong: "H7225", d_strong: "H7225", u_strong: "", parent_id: nil, headword: "רֵאשִׁית", transliteration: "reshit", brief_morph_code_id: noun.id)
-    static let create = LexiconEntry(id: 3, language: .hebrew, e_strong: "H1254", d_strong: "H1254A", u_strong: "", parent_id: nil, headword: "בָּרָא", transliteration: "bara", brief_morph_code_id: verb.id)
-    /// Second sense. `parent_id` points at `create`.
-    static let createShape = LexiconEntry(id: 4, language: .hebrew, e_strong: "H1254", d_strong: "H1254B", u_strong: "", parent_id: create.id, headword: "בָּרָא", transliteration: "bara", brief_morph_code_id: verb.id)
-    /// `u_strong` matches `god.u_strong`.
-    static let godLexicon = LexiconEntry(id: 5, language: .hebrew, e_strong: "H0430", d_strong: "H0430G", u_strong: "H0430", parent_id: nil, headword: "אֱלֹהִים", transliteration: "elohim", brief_morph_code_id: noun.id)
+    /// Prefix. Source `H9003`. No letter.
+    static let inPrefix = LexiconEntry(id: 1, language: .hebrew, e_strong: "H9003", d_strong: "H9003", u_strong: "H9003", parent_id: nil, headword: "בְּ", transliteration: "be", brief_morph_code_id: prefix.id)
+    /// Root of בְּרֵאשִׁית. Source `H7225` / d `H7225G`. Not `H7225` alone.
+    static let beginning = LexiconEntry(id: 2, language: .hebrew, e_strong: "H7225", d_strong: "H7225G", u_strong: "H7225G", parent_id: nil, headword: "רֵאשִׁית", transliteration: "reshit", brief_morph_code_id: noun.id)
+    /// eStrong keeps lowercase `a`. dStrong is uppercase `A`. Source `H1254a` / `H1254A`.
+    static let create = LexiconEntry(id: 3, language: .hebrew, e_strong: "H1254a", d_strong: "H1254A", u_strong: "H1254A", parent_id: nil, headword: "בָּרָא", transliteration: "bara", brief_morph_code_id: verb.id)
+    /// Other eStrong (`b` / `B`), "to fatten". Not a child of `create`.
+    static let createShape = LexiconEntry(id: 4, language: .hebrew, e_strong: "H1254b", d_strong: "H1254B", u_strong: "H1254B", parent_id: nil, headword: "בָּרָא", transliteration: "bara", brief_morph_code_id: verb.id)
+    /// "a Name of". uStrong is YHWH `H3068G`, not `H430`.
+    static let godLexicon = LexiconEntry(id: 5, language: .hebrew, e_strong: "H430", d_strong: "H430G", u_strong: "H3068G", parent_id: nil, headword: "אֱלֹהִים", transliteration: "elohim", brief_morph_code_id: noun.id)
+    /// Letter after Z. Source `H2148v`. Case stays lowercase.
+    static let zechariah = LexiconEntry(id: 6, language: .hebrew, e_strong: "H2148a", d_strong: "H2148v", u_strong: "H2148v", parent_id: nil, headword: "זְכַרְיָה", transliteration: "zekaryah", brief_morph_code_id: noun.id)
+    /// Alpha. Source `G0001G`. `G1` with no letter is a different id.
+    static let alpha = LexiconEntry(id: 7, language: .greek, e_strong: "G1", d_strong: "G1G", u_strong: "G1G", parent_id: nil, headword: "ἄλφα", transliteration: "alpha", brief_morph_code_id: nil)
+    /// ah! Same digits, letter `H`.
+    static let ah = LexiconEntry(id: 8, language: .greek, e_strong: "G1", d_strong: "G1H", u_strong: "G1H", parent_id: nil, headword: "ἆ", transliteration: "a", brief_morph_code_id: nil)
+    /// Greek of a Hebrew person. d `G2`, u `H175`.
+    static let aaronGreek = LexiconEntry(id: 9, language: .greek, e_strong: "G2", d_strong: "G2", u_strong: "H175", parent_id: nil, headword: "Ἀαρών", transliteration: "aarōn", brief_morph_code_id: nil)
+    /// Extra Greek. Source `G20001`. Five digits, no zero to strip.
+    static let extraGreek = LexiconEntry(id: 10, language: .greek, e_strong: "G20001", d_strong: "G20001", u_strong: "G20001", parent_id: nil, headword: "ἀβατόομαι", transliteration: "abatoomai", brief_morph_code_id: nil)
 
     static let wordBeginning = OriginalWord(id: 1, verse_id: gen1_1.id, word_index: 1, language: .hebrew, surface_text: "בְּרֵאשִׁית", transliteration: "bereshit", editions_bitmask: 0, added_for_readability: 0, conjoin_word_index: 0)
     static let wordCreated = OriginalWord(id: 2, verse_id: gen1_1.id, word_index: 2, language: .hebrew, surface_text: "בָּרָא", transliteration: "bara", editions_bitmask: 0, added_for_readability: 0, conjoin_word_index: 0)
@@ -34,10 +47,10 @@ enum LibraryExample {
     static let morphCreated = OriginalWordMorpheme(id: 3, word_id: wordCreated.id, morpheme_index: 1, lexicon_entry_id: create.id, morph_code_id: verb.id)
     static let morphGod = OriginalWordMorpheme(id: 4, word_id: wordGod.id, morpheme_index: 1, lexicon_entry_id: godLexicon.id, morph_code_id: noun.id)
 
-    static let God = ProperNoun(id: 1, category: .person, unified_name: "God", u_strong: "H0430")
+    static let God = ProperNoun(id: 1, category: .person, unified_name: "God", u_strong: "H3068G")
     static let adam = ProperNoun(id: 2, category: .person, unified_name: "Adam", u_strong: "H0121")
 
-    static let nameGod = ProperNounName(id: 1, proper_noun_id: God.id, significance: .named, unique_name: "God@Gen.1.1", d_strong: "H0430G", e_strong: "H0430", original_text: "אֱלֹהִים")
+    static let nameGod = ProperNounName(id: 1, proper_noun_id: God.id, significance: .named, unique_name: "God@Gen.1.1", d_strong: "H430G", e_strong: "H430", original_text: "אֱלֹהִים")
     static let nameAdam = ProperNounName(id: 2, proper_noun_id: adam.id, significance: .named, unique_name: "Adam@Gen.2.7", d_strong: "H0121G", e_strong: "H0120", original_text: "אָדָם")
 
     /// Elohim occurs once in Gen 1:1.

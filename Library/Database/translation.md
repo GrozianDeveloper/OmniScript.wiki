@@ -14,7 +14,7 @@ provider=Youtube, id=xyz123
 
 number 
 
-## Style
+## Text Style
 
 Text
 | Verse: number=1 | 1 |

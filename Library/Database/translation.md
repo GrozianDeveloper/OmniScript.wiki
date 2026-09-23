@@ -20,7 +20,7 @@ Example: `ipd800firstCentury`: Loading=preload,Cache=Disk,Backend=default,Width=
 ## Video `v`
 
 Format: `v{Provider}:{ID}`
-Example: `v:xyz123` : Provider=Youtube,ID=xyz123
+Example: `v:xyz123`: Provider=Youtube,ID=xyz123
 
 - Provider: ``=Youtube, `r`=RuTube
 - ID: String

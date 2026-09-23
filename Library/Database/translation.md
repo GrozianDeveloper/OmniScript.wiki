@@ -16,5 +16,6 @@ number
 
 ## Style
 
+Text
 | Verse: number=1 | 1 |
 | Style: Text Style =  | |

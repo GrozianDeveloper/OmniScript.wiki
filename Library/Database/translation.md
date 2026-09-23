@@ -55,7 +55,7 @@ Already in the database, once:
 
 Write the disambiguated number on a word when this edition is aligned to a sense.
 
-Format: `{G|H}{Number}{Letter?}`
+Format: `{Language}{Number}{Letter?}`
 Examples: `G1`, `G26`, `G2264H`, `H7225G`
 
 

@@ -28,7 +28,7 @@ number=1
 
 ## Text Style `s`
 
-## Strong's Concordance `
+## Strong's Concordance `G` / `H`
 
 Type=G,H
 Number=integer; 

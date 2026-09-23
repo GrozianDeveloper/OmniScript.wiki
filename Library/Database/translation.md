@@ -35,7 +35,7 @@ Example: `1`: Number=1
 ## Text Style `s`
 
 Format: `s{Style}`
-Example: `sB`: Style=B
+Example: `s`: Style=B
 
 - Style: 
 

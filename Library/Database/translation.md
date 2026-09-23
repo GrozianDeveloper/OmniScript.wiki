@@ -1,4 +1,4 @@
-Translation original file, will be 
+Translation original file
 Image Hosting: imagekit.io
 Text files: GitHub
 Videos: Youtube, Rutube

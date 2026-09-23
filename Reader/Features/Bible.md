@@ -1,4 +1,5 @@
-- [TextView](/Kits/index.md): For showing & interacting with a Bible
+- Data: [Library Bible](../../Library/Features/Bible.md). Steps: [Feature recipe](../Database/Feature-Recipe.md). Edition file: [translation](../../Library/Database/translation.md)
+- [TextView](../../Kits/index.md): For showing & interacting with a Bible
 
 # Selection
 
@@ -42,11 +43,11 @@ Users can search for a semantic concept (e.g., "agape love") across the entire B
 - [ ] **Speaker Highlighting - Multi-Character**: all speakers have unique colors associated with them
   - This colors will be persistent across whole library
   *(eg God's Words = Red, Moses = Blueish, Peters = Blue)*
-- [ ] **Bible Shortcuts (verse references)**
+- [ ] **Bible Shortcuts (verse references)** — [§7](../../Library/Features/Bible.md#7-bible-shortcuts). Addresses are [`books.abbreviation`](../Database/core.md#books-abbreviation) + [`verses.id`](../Database/core.md#verses-id), not a list inside each translation
 - [ ] **Multiple translations**
   - [RST, KJV & Original (Hebrew, Greek)](https://www.crosswire.org/sword/modules/ModDisp.jsp?modType=Bibles)
-- [ ] **Translation comparison**
-   - `TVTMS`: Maps varying verse across global text traditions.
+- [ ] **Translation comparison** — [§9](../../Library/Features/Bible.md#9-verse-numbers-that-differ), [engine](../../Library/Features/Bible.md#versification-engine)
+   - [TVTMS](../../Library/STEPData/Readme.md#6-tvtms--translators-versification-traditions-with-methodology-for-standardisation): maps verse numbers across traditions
 - [ ] **Highlight words added for readability**: Word-Shedding & Translation Transparency (Interlinear Outlining)
 The app displays an interlinear text layout where users can see exactly which Greek/Hebrew words were translated into specific English or Russian phrases, highlighting words that translators added for readability.
   - `TAGNT` / `TAHOT` *(Interlinear/Gloss Columns)*: These datasets include direct, contextual translation glosses mapped directly to the individual lexical root indices.

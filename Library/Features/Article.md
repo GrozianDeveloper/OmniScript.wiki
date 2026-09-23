@@ -29,7 +29,7 @@ Very easy, supports commands and more read in TextView
 | --- | --- | --- | --- |
 | `book` | `{lang}{Book.ID}{code}` | `1kjv` | `ru1kjv` - Genesis |
 | `chapter` | `{lang}{Book.ID}{code}{chapter.ID}` | `1kjv1` | `ru1kjv1` — Genesis 1 |
-| `verse` | `{lang}{Verse.ID}{code}` | `10010010kjv` | `ru10010010kjv` — Gen 1:1 |
+| `verse` | `{lang}{Verse.ID}{code}` | `10010010kjv` | `ru10010010kjv` — Gen 1:1. [`verses.id`](../../Reader/Database/core.md#verses-id) + edition [`tr_meta.code`](../../Reader/Database/tr-{code}.md#tr_meta-code) |
 | `word` | `{OriginalWord.ID}{lang}` | `2` | `2ru` — בְּרֵאשִׁית in Gen 1:1 |
 | `lexicon` | `{LexiconEntry.ID}_{lang}` | `2_` | `2_ru` — רֵאשִׁית |
 | `name` | `{lang}{ProperNoun.ID}` | ` 2` | `ru2` — Adam |

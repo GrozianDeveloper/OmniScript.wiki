@@ -1,4 +1,4 @@
-Feature recipes
+Feature recipes. Canonical steps: [Feature recipe](../Database/Feature-Recipe.md). Data: [Library Bible](../../Library/Features/Bible.md).
 
 Plain step first. Column names under it.
 

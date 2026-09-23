@@ -398,7 +398,7 @@ class LexiconEntry: Identifiable {
     let language: SourceLanguage
     /// Description: Extended Strong number shared by every sense of that headword.
     /// Technical: TEXT NOT NULL. Indexed, not unique. Several rows may share one `e_strong`.
-    /// Example: `G0026`.
+    /// Example: `G26` (STEP source is padded `G0026`; stored form drops the zeros).
     /// Use: Group header in the lexicon browser.
     /// From: TBESG/TBESH col 1 eStrong#.
     let e_strong: String
@@ -410,7 +410,7 @@ class LexiconEntry: Identifiable {
     let d_strong: String
     /// Description: One number for one person across every spelling, or the same as `d_strong` for an ordinary word.
     /// Technical: TEXT NOT NULL. Indexed. Matches `ProperNoun.u_strong`.
-    /// Example: `G0026` for ἀγάπη, one number covering Simon / Peter / Cephas.
+    /// Example: `G26` for ἀγάπη, one number covering Simon / Peter / Cephas.
     /// Use: Name screen. Family graph joins on this, not on the English name.
     /// From: TBESG/TBESH col 3 uStrong.
     let u_strong: String

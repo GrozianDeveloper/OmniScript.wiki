@@ -30,6 +30,8 @@ Content files are replaced on update. They are never merged with each other.
 
 ## Add translation
 
+Install of a packed file. Building that file from verse lines is [Add a translation](../../Library/Features/Bible.md#add-a-translation).
+
 A translation is one [edition file](Library/tr-{code}.md). `core.sqlite` and the open `ui-` file stay as they are. The picker lists files already on disk. Choosing one that is missing installs it.
 
 1. Reader picks a `code` (KJV, RST). The file name is `tr-{code}.sqlite` with the code in lowercase (`tr-kjv.sqlite`).

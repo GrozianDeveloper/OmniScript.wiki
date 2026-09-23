@@ -1,6 +1,6 @@
 How features uses Database
 
-
+Feature writeup: [Bible](../../Library/Features/Bible.md). Edition source: [translation file](../../Library/Database/translation.md). Columns: [core](./core.md), [edition](./tr-{code}.md), [interface](./ui-{iso}.md).
 
 Plain step first. Column names under it.
 
@@ -75,12 +75,25 @@ Columns: [`abbreviation`](./core.md#books-abbreviation) → [`id`](./core.md#boo
 
 ## Compare two editions when verse numbers differ
 
+Screen path of [§9](../../Library/Features/Bible.md#9-verse-numbers-that-differ). Build path: [Versification engine](../../Library/Features/Bible.md#versification-engine).
+
 1. Both columns share the standard verse id.
 2. Look up rows whose standard verse is this id and whose `source_type` matches the other edition's tradition.
 3. `keep` — same number. `renumber` — show the other number as a badge. `merge` or `concatenation` — one column spans several verse rows.
-4. Run `tests` only when that cell is filled.
+4. Run `tests` only when that cell is filled. `Exist` = that ref has a sentence. `Last` = that ref is the last verse of its chapter. `&` joins clauses.
 
-Columns: `tr.meta.versification_tradition` → `versification_mappings.source_type`, `standard_verse_id`, `source_verse_id`, `action`, `tests` → `ui.versification_text` for the footnote sentence.
+Columns: [`tr_meta.versification_tradition`](./tr-{code}.md#tr_meta-versification_tradition) → [`versification_mappings.source_type`](./core.md#versification_mappings-source_type), [`standard_verse_id`](./core.md#versification_mappings-standard_verse_id), [`source_verse_id`](./core.md#versification_mappings-source_verse_id), [`action`](./core.md#versification_mappings-action), [`tests`](./core.md#versification_mappings-tests) → [`ui_versification_text.versification_note`](./ui-{iso}.md#ui_versification_text-versification_note).
+
+## Pack a translation
+
+Build path of [Add a translation](../../Library/Features/Bible.md#add-a-translation). The device install of a finished file is [Add translation](./Managment.md#add-translation).
+
+1. Read the [original file](../../Library/Database/translation.md) header into one `meta` row.
+2. Each verse line's `Ref` becomes `verse_id`. `standard` uses the id formula. Any other tradition looks up `versification_mappings` and stores the sentence on `standard_verse_id`.
+3. Write `text` as the sentence plus markup. Strong tags are unpadded `d_strong` only.
+4. Build `verses_fts` from the sentence with markup removed.
+
+Columns: [`tr_meta`](./tr-{code}.md#tr_meta) (`code`, `language`, `name`, `method_scale`, `short_description`, `versification_tradition`, `license_note`) → [`tr_verses.verse_id`](./tr-{code}.md#tr_verses-verse_id), [`tr_verses.text`](./tr-{code}.md#tr_verses-text). Mapping uses [`source_type`](./core.md#versification_mappings-source_type) and [`standard_verse_id`](./core.md#versification_mappings-standard_verse_id). Tag matches [`lexicon_entries.d_strong`](./core.md#lexicon_entries-d_strong).
 
 ## Name and family
 

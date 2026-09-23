@@ -12,7 +12,7 @@ iMAPfirstCentury:800pd
 
 | Backend | ``=imagekit.io | |
 | Domain | | Not implemented yet |
-| File | firstCentury | |
+| File | | |
 width=800
 loading=preload
 cache=store on disk

@@ -18,7 +18,8 @@ Cache: ``=Simple (default), `d`=Disk (store on disk)
 
 ## Video `v`
 
-provider=Youtube
+Provider: `y`=Youtube
+ID: String
 id=xyz123
 
 ## Verse `v`
